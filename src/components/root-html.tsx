@@ -1,9 +1,10 @@
 import { archivo, instrument } from "@/app/fonts";
 import "@/app/globals.css";
 import Script from "next/script";
+import { SKIN_SCRIPT } from "@/config/skins";
 
-/** Antes de pintar: aplica el tema guardado para que no parpadee. Oscuro por defecto. */
-const themeScript = `try{var t=localStorage.getItem("mg_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}`;
+/** Antes de pintar: aplica el tema (claro u oscuro) y el skin guardados para que no parpadee. Oscuro y magenta por defecto. */
+const themeScript = `try{var t=localStorage.getItem("mg_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}${SKIN_SCRIPT}`;
 
 export function RootHtml({ lang, children }: { lang: string; children: React.ReactNode }) {
   return (

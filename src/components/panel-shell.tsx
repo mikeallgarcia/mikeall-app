@@ -4,7 +4,19 @@ import { webHref } from "@/config/urls";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, Disc3, Inbox, LayoutDashboard, Menu, Package, Tags, UserRound, Wallet, X } from "lucide-react";
+import {
+  CalendarDays,
+  Disc3,
+  Inbox,
+  LayoutDashboard,
+  Menu,
+  Package,
+  Settings,
+  Tags,
+  UserRound,
+  Wallet,
+  X,
+} from "lucide-react";
 import { href, stripLocale } from "@/lib/i18n/config";
 import { useI18n } from "./i18n-provider";
 import { LangSwitch } from "./lang-switch";
@@ -39,6 +51,10 @@ export function PanelShell({ newRequests, children }: { newRequests: number; chi
       ],
     },
     { label: t.panel.groups.money, items: [{ to: "/panel/finanzas", label: t.panel.nav.finance, icon: Wallet }] },
+    {
+      label: lang === "en" ? "System" : "Sistema",
+      items: [{ to: "/panel/ajustes", label: lang === "en" ? "Settings" : "Ajustes", icon: Settings }],
+    },
   ];
   const all = groups.flatMap((g) => g.items);
   const isActive = (to: string, exact?: boolean) => (exact ? path === to : path.startsWith(to));
@@ -60,14 +76,16 @@ export function PanelShell({ newRequests, children }: { newRequests: number; chi
                 href={href(lang, to)}
                 aria-current={on ? "page" : undefined}
                 className={cx(
-                  "flex h-10 items-center gap-3 rounded-lg px-3 text-[14px] transition",
-                  on ? "bg-surface-2 text-ink shadow-[inset_3px_0_0_var(--accent)]" : "text-soft hover:bg-surface-2",
+                  "flex h-11 items-center gap-3 rounded-xl border px-3 text-[15px] transition",
+                  on
+                    ? "border-line bg-linear-to-r from-accent-tint to-transparent text-ink shadow-[inset_3px_0_0_var(--accent)]"
+                    : "border-transparent text-soft hover:bg-surface-2",
                 )}
               >
-                <Icon size={18} aria-hidden className={on ? "text-accent-ink" : "text-faint"} />
+                <Icon size={19} aria-hidden className={on ? "text-accent-ink" : "text-faint"} />
                 <span className="flex-1">{label}</span>
                 {badge ? (
-                  <span className="rounded-full bg-accent px-1.5 text-[11px] font-bold text-on-accent tabular-nums">
+                  <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-accent px-1.5 text-[12px] font-bold text-on-accent tabular-nums">
                     {badge}
                   </span>
                 ) : null}
@@ -81,14 +99,14 @@ export function PanelShell({ newRequests, children }: { newRequests: number; chi
 
   return (
     <div className="flex min-h-dvh flex-col lg:flex-row">
-      <aside className="sticky top-0 hidden h-dvh w-64 flex-none flex-col gap-6 overflow-y-auto border-r border-line bg-surface px-3 py-5 lg:flex">
+      <aside className="sticky top-0 hidden h-dvh w-64 flex-none flex-col gap-7 overflow-y-auto border-r border-line bg-surface px-3 py-6 lg:flex">
         <Link href={href(lang, "/panel")} className="flex items-center gap-3 px-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent font-display text-[18px] font-black text-on-accent">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-linear-to-br from-accent to-accent-deep font-display text-[20px] font-black text-on-accent shadow-lg shadow-accent/25">
             M
           </span>
           <span className="flex flex-col">
-            <span className="text-[13px] font-bold">Mikeall García</span>
-            <span className="text-[11px] text-faint">Millstone Core</span>
+            <span className="text-[15px] font-bold">Mikeall García</span>
+            <span className="text-[12px] text-faint">Millstone Core</span>
           </span>
         </Link>
         {nav}

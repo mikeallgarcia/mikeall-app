@@ -4,7 +4,7 @@ import { listRequests } from "@/lib/requests/data";
 import { pageI18n } from "@/lib/i18n/server";
 import { href } from "@/lib/i18n/config";
 import { shortDate } from "@/lib/format";
-import { ExampleTag, Panel, ScreenHeader, cx } from "@/components/ui";
+import { Panel, ScreenHeader, cx } from "@/components/ui";
 import { RequestBadge } from "@/components/status";
 
 export default async function RequestsPage({
@@ -37,9 +37,7 @@ export default async function RequestsPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <ScreenHeader title={t.panel.nav.requests} lead={t.panel.requestsLead}>
-        <ExampleTag>{t.common.exampleData}</ExampleTag>
-      </ScreenHeader>
+      <ScreenHeader title={t.panel.nav.requests} lead={t.panel.requestsLead} />
       <nav className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
         {chip(t.panel.filterAll, base, !servicio, all.length)}
         {services.map((s) =>

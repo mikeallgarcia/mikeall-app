@@ -12,6 +12,7 @@ import {
   MessageSquare,
   Plus,
   ShieldCheck,
+  Wallet,
   X,
 } from "lucide-react";
 import { webHref } from "@/config/urls";
@@ -31,11 +32,14 @@ export function AccountShell({
   clientName,
   clientEmail,
   balanceDue,
+  payHref,
   children,
 }: {
   clientName: string;
   clientEmail: string;
   balanceDue: number;
+  /** Pedido con saldo pendiente, para el botón de pagar. */
+  payHref?: string;
   children: React.ReactNode;
 }) {
   const { lang, t } = useI18n();
@@ -102,18 +106,25 @@ export function AccountShell({
           })}
         </nav>
         <div className="mt-auto flex flex-col gap-3 p-4">
-          <Link
-            href={href(lang, "/cuenta")}
+          <div
             className={cx(
-              "flex flex-col gap-1 rounded-2xl border p-4 transition",
-              balanceDue > 0 ? "border-accent/50 bg-accent-tint hover:border-accent" : "border-line bg-canvas",
+              "relative flex flex-col gap-1.5 overflow-hidden rounded-2xl border p-4",
+              balanceDue > 0
+                ? "border-accent/40 bg-linear-to-br from-accent/25 via-surface to-surface"
+                : "border-line bg-canvas",
             )}
           >
-            <span className="text-[11px] tracking-[0.12em] text-muted uppercase">{t.account.balanceDue}</span>
-            <span className="font-display text-[26px] leading-none font-extrabold tabular-nums">
+            {balanceDue > 0 && (
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -top-10 -left-8 h-28 w-28 rounded-full bg-accent/25 blur-2xl"
+              />
+            )}
+            <span className="relative text-[11px] tracking-[0.14em] text-soft uppercase">{t.account.balanceDue}</span>
+            <span className="relative font-display text-[28px] leading-none font-extrabold tabular-nums">
               {money(balanceDue, lang)}
             </span>
-            <span className="text-[12px] text-muted">
+            <span className="relative text-[12px] text-muted">
               {balanceDue > 0
                 ? en
                   ? "Paid before final delivery"
@@ -122,7 +133,15 @@ export function AccountShell({
                   ? "You're all set"
                   : "Estás al día"}
             </span>
-          </Link>
+            {balanceDue > 0 && payHref && (
+              <Link
+                href={href(lang, payHref)}
+                className="relative mt-2 inline-flex min-h-10 items-center gap-2 rounded-xl border border-line-strong bg-canvas/40 px-3 text-[13px] font-semibold transition hover:border-ink"
+              >
+                <Wallet size={15} aria-hidden /> {en ? "Pay balance" : "Pagar saldo"}
+              </Link>
+            )}
+          </div>
           <div className="flex items-center gap-3 rounded-2xl px-1">
             {avatar}
             <span className="flex min-w-0 flex-1 flex-col">

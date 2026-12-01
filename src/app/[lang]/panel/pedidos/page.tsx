@@ -4,7 +4,7 @@ import { listOrders, filesForOrder } from "@/lib/orders/data";
 import { listClients } from "@/lib/clients/data";
 import { pageI18n } from "@/lib/i18n/server";
 import { money, shortDate } from "@/lib/format";
-import { ExampleTag, Panel, ScreenHeader, cx } from "@/components/ui";
+import { Panel, ScreenHeader, cx } from "@/components/ui";
 import { OrderBadge } from "@/components/status";
 import { UploadMore } from "@/components/order-client";
 
@@ -15,9 +15,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ lang: s
 
   return (
     <div className="flex flex-col gap-6">
-      <ScreenHeader title={t.panel.nav.orders} lead={t.panel.ordersLead}>
-        <ExampleTag>{t.common.exampleData}</ExampleTag>
-      </ScreenHeader>
+      <ScreenHeader title={t.panel.nav.orders} lead={t.panel.ordersLead} />
       <div className="grid gap-4 xl:grid-cols-2">
         {withFiles.map(({ order: o, files }) => {
           const client = clients.find((c) => c.id === o.clientId);

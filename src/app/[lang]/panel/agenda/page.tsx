@@ -4,7 +4,7 @@ import { listClients } from "@/lib/clients/data";
 import { listOrders } from "@/lib/orders/data";
 import { pageI18n } from "@/lib/i18n/server";
 import { nowMs } from "@/lib/format";
-import { ExampleTag, ScreenHeader } from "@/components/ui";
+import { ScreenHeader } from "@/components/ui";
 import { AgendaTimeline, type Delivery } from "@/components/agenda-timeline";
 
 export default async function AgendaPage({ params }: { params: Promise<{ lang: string }> }) {
@@ -32,9 +32,7 @@ export default async function AgendaPage({ params }: { params: Promise<{ lang: s
             ? "Sessions, calls, shows and deliveries in one timeline."
             : "Sesiones, llamadas, shows y entregas en una sola línea de tiempo."
         }
-      >
-        <ExampleTag>{t.common.exampleData}</ExampleTag>
-      </ScreenHeader>
+      />
       <AgendaTimeline
         bookings={live.bookings}
         deliveries={deliveries}

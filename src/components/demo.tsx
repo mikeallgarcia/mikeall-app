@@ -3,22 +3,13 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Download, LayoutDashboard, LogOut, Play, UserRound, X } from "lucide-react";
-import { proposal, firstPayment } from "@/config/proposal";
-import { fmt, intlLocale } from "@/lib/i18n/config";
+import { proposal } from "@/config/proposal";
 import { WEB_URL, appHref, webHref } from "@/config/urls";
 import { useI18n } from "./i18n-provider";
 import { cx } from "./ui";
 
 const DemoContext = createContext<{ openProposal: () => void }>({ openProposal: () => {} });
 export const useDemo = () => useContext(DemoContext);
-
-function usd(amount: number, lang: "es" | "en") {
-  return new Intl.NumberFormat(intlLocale(lang), {
-    style: "currency",
-    currency: proposal.currency,
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
 
 /** El video y el PDF viven en la web: el app los pide de ahí. */
 const webAsset = (path: string) => (path.startsWith("/") ? `${WEB_URL}${path}` : path);
@@ -110,7 +101,7 @@ function ProposalVideo() {
       <iframe
         src={url}
         title={t.welcome.videoLabel}
-        className="aspect-video w-full rounded-xl bg-black"
+        className="aspect-video w-full bg-black"
         allow="autoplay; fullscreen; picture-in-picture"
         allowFullScreen
       />
@@ -124,7 +115,7 @@ function ProposalVideo() {
       preload="metadata"
       aria-label={t.welcome.videoLabel}
       onError={() => setFailed(true)}
-      className="aspect-video w-full rounded-xl bg-black object-cover"
+      className="aspect-video w-full bg-black object-contain"
     />
   );
 }
@@ -150,87 +141,52 @@ function WelcomeModal({
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
-  const rows = [
-    {
-      label: t.welcome.development,
-      note: fmt(t.welcome.developmentNote, { regular: usd(proposal.developmentRegular, lang) }),
-      value: usd(proposal.developmentPrice, lang),
-      strike: usd(proposal.developmentRegular, lang),
-    },
-    { label: t.welcome.annual, note: null, value: usd(proposal.annual, lang), strike: null },
-  ];
-
   return (
     <dialog
       ref={ref}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-labelledby="welcome-title"
-      className="m-auto w-[min(100%-1.5rem,980px)] max-w-none overflow-hidden rounded-3xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-black/75"
+      className="m-auto w-[min(100%-1.5rem,1180px)] max-w-none overflow-hidden rounded-3xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-black/80"
     >
-      <div className="grid max-h-[92dvh] overflow-y-auto lg:grid-cols-[1.15fr_1fr]">
-        <div className="flex flex-col gap-4 bg-canvas p-5 sm:p-7">
+      <div className="max-h-[94dvh] overflow-y-auto">
+        {/* El video manda: ocupa todo el ancho. Los precios van en la propuesta en PDF. */}
+        <div className="relative bg-black">
           <ProposalVideo />
-          <div className="flex flex-col gap-2">
-            <p className="text-[13px] font-semibold text-soft">{t.welcome.tour}</p>
-            <ol className="flex flex-col gap-2 text-[14px] text-muted">
-              {[t.welcome.tourSite, t.welcome.tourClient, t.welcome.tourPanel].map((line, i) => (
-                <li key={i} className="flex gap-3">
-                  <span className="font-display font-extrabold text-accent-ink tabular-nums">0{i + 1}</span>
-                  {line}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-
-        <div className="relative flex flex-col gap-6 p-5 sm:p-7">
           <button
             type="button"
             onClick={onClose}
             aria-label={t.common.close}
-            className="absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-muted hover:bg-surface-2 hover:text-ink"
+            className="absolute top-3 right-3 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white backdrop-blur hover:bg-black/80"
           >
             <X size={20} aria-hidden />
           </button>
-          <div className="flex flex-col gap-3 pr-10">
+        </div>
+
+        <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12">
+          <div className="flex flex-col gap-4">
             <p className="text-[12px] font-semibold tracking-[0.16em] text-accent-ink uppercase">{t.welcome.eyebrow}</p>
             <h2
               id="welcome-title"
-              className="font-display text-[34px] leading-[0.98] font-extrabold tracking-[-0.02em] [font-stretch:85%]"
+              className="font-display text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1] font-bold tracking-[-0.03em]"
             >
               {t.welcome.title}
             </h2>
-            <p className="text-[15px] leading-relaxed text-muted">{t.welcome.body}</p>
-          </div>
-
-          <div className="flex flex-col">
-            <p className="pb-2 text-[13px] font-semibold text-soft">{t.welcome.priceTitle}</p>
-            {rows.map((r) => (
-              <div key={r.label} className="flex items-baseline justify-between gap-4 border-t border-line py-3">
-                <div className="flex flex-col">
-                  <span className="text-[15px]">{r.label}</span>
-                  {r.note && <span className="text-[12px] text-faint">{r.note}</span>}
-                </div>
-                <span className="flex items-baseline gap-2 whitespace-nowrap">
-                  {r.strike && <s className="text-[13px] text-faint">{r.strike}</s>}
-                  <span className="font-display text-[22px] font-extrabold tabular-nums">{r.value}</span>
-                </span>
-              </div>
-            ))}
-            <div className="flex items-baseline justify-between gap-4 border-t border-line-strong py-3">
-              <span className="text-[15px] font-semibold">{t.welcome.firstPayment}</span>
-              <span className="font-display text-[28px] font-extrabold whitespace-nowrap text-accent-ink tabular-nums">
-                {usd(firstPayment, lang)}
-              </span>
+            <p className="max-w-2xl text-[15px] leading-relaxed text-muted">{t.welcome.body}</p>
+            <div className="mt-2 flex flex-col gap-2">
+              <p className="text-[13px] font-semibold text-soft">{t.welcome.tour}</p>
+              <ol className="flex flex-col gap-2 text-[14px] text-muted">
+                {[t.welcome.tourSite, t.welcome.tourClient, t.welcome.tourPanel].map((line, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span className="font-display font-extrabold text-accent-ink tabular-nums">0{i + 1}</span>
+                    {line}
+                  </li>
+                ))}
+              </ol>
             </div>
-            <p className="text-[13px] text-muted">
-              {fmt(t.welcome.optional, { monthly: usd(proposal.monthlyOptional, lang) })}
-            </p>
-            <p className="pt-1 text-[13px] text-faint">{t.welcome.oneLine}</p>
           </div>
 
-          <div className="mt-auto flex flex-col gap-2.5">
+          <div className="flex flex-col gap-2.5 lg:pt-1">
             {surface === "web" ? (
               <button
                 type="button"

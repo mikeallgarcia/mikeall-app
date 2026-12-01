@@ -17,8 +17,11 @@
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
   --color-accent-tint: var(--accent-tint);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-deep: var(--accent-deep);
   --color-good: var(--good);
   --color-good-bg: var(--good-bg);
   --color-warn: var(--warn);
@@ -43,6 +46,7 @@
   /* Botones con texto blanco: este tono de rosado da contraste AA (4.5:1) con blanco. */
   --accent: #e0177c;
   --accent-ink: #ff6fb3;
+  --accent-soft: #c4126b;
   --on-accent: #ffffff;
   --accent-tint: #2a1220;
   --good: #6fdca0;
@@ -66,6 +70,7 @@
   --line-strong: #cbc3c8;
   --accent: #d1166f;
   --accent-ink: #b3105e;
+  --accent-soft: #b5105f;
   --on-accent: #ffffff;
   --accent-tint: #fbe6f0;
   --good: #137a47;
@@ -74,6 +79,67 @@
   --warn-bg: #fff3d6;
   --bad: #b42323;
   --bad-bg: #fde8e8;
+}
+
+/*
+ * Skins: otras paletas para el mismo portal. Las elige Mikeall en Panel → Ajustes.
+ * <html data-skin="magenta|oro|cobalto|plata">. Sin atributo = magenta.
+ * Solo cambian los tonos de acento; fondo, textos y estados se mantienen.
+ */
+:root {
+  --accent-bright: #ff6fb3;
+  --accent-deep: #9e0f57;
+}
+:root[data-skin="oro"] {
+  --accent: #d4a84f;
+  --accent-ink: #e8c77d;
+  --accent-soft: #c0953c;
+  --on-accent: #17120a;
+  --accent-tint: #241d0f;
+  --accent-bright: #ecd08f;
+  --accent-deep: #7a5a1c;
+}
+:root[data-skin="cobalto"] {
+  --accent: #3b5cf0;
+  --accent-ink: #93a8ff;
+  --accent-soft: #2f4dd8;
+  --on-accent: #ffffff;
+  --accent-tint: #141a33;
+  --accent-bright: #a3b5ff;
+  --accent-deep: #1d2c8f;
+}
+:root[data-skin="plata"] {
+  --accent: #ece8e4;
+  --accent-ink: #f4f1ee;
+  --accent-soft: #d8d3ce;
+  --on-accent: #121113;
+  --accent-tint: #232124;
+  --accent-bright: #ffffff;
+  --accent-deep: #5f5a55;
+}
+:root[data-theme="light"][data-skin="oro"] {
+  --accent: #8a6512;
+  --accent-ink: #7a5810;
+  --accent-soft: #73540e;
+  --on-accent: #ffffff;
+  --accent-tint: #f8efd9;
+  --accent-deep: #5e450b;
+}
+:root[data-theme="light"][data-skin="cobalto"] {
+  --accent: #2f4fd6;
+  --accent-ink: #2440b8;
+  --accent-soft: #2643c0;
+  --on-accent: #ffffff;
+  --accent-tint: #e6ebff;
+  --accent-deep: #18267a;
+}
+:root[data-theme="light"][data-skin="plata"] {
+  --accent: #1b1a1c;
+  --accent-ink: #1b1a1c;
+  --accent-soft: #333135;
+  --on-accent: #ffffff;
+  --accent-tint: #ecebea;
+  --accent-deep: #000000;
 }
 
 html {
