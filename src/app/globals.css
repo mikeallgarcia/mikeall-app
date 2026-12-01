@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/*
+ * Tokens de Millstone Core. La marca de Mikeall García todavía no está definida:
+ * el acento magenta sale de su foto de Instagram. Para la identidad final solo se cambian estos valores.
+ * Modo oscuro por defecto; <html data-theme="light"> activa el claro.
+ */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-tint: var(--accent-tint);
+  --color-good: var(--good);
+  --color-good-bg: var(--good-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --canvas: #0b0a0c;
+  --surface: #141216;
+  --surface-2: #1c1a1f;
+  --ink: #f6f3f5;
+  --soft: #d6d0d4;
+  --muted: #a39ca1;
+  --faint: #79727a;
+  --line: #2a262b;
+  --line-strong: #3d383e;
+  /* Botones con texto blanco: este tono de rosado da contraste AA (4.5:1) con blanco. */
+  --accent: #e0177c;
+  --accent-ink: #ff6fb3;
+  --on-accent: #ffffff;
+  --accent-tint: #2a1220;
+  --good: #6fdca0;
+  --good-bg: #10201a;
+  --warn: #f5c869;
+  --warn-bg: #221b0c;
+  --bad: #ff7a7a;
+  --bad-bg: #261112;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #faf8f9;
+  --surface: #ffffff;
+  --surface-2: #f2eef0;
+  --ink: #141114;
+  --soft: #2f2a2e;
+  --muted: #5f585d;
+  --faint: #8a838a;
+  --line: #e4dee2;
+  --line-strong: #cbc3c8;
+  --accent: #d1166f;
+  --accent-ink: #b3105e;
+  --on-accent: #ffffff;
+  --accent-tint: #fbe6f0;
+  --good: #137a47;
+  --good-bg: #e3f5eb;
+  --warn: #8a5a00;
+  --warn-bg: #fff3d6;
+  --bad: #b42323;
+  --bad-bg: #fde8e8;
+}
+
+html {
+  background: var(--canvas);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* iPhone: campos de 16px para que Safari no haga zoom al tocarlos */
+@supports (-webkit-touch-callout: none) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
