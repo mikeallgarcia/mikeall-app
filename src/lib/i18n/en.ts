@@ -98,7 +98,7 @@ export const en: Dict = {
     footer: "Private preview · Millstone Core",
   },
   home: {
-    eyebrow: "Punta Cana · Dominican Republic",
+    eyebrow: "Dominican Republic",
     title: "Music made for you.",
     lead: "Custom songs, jingles, live shows, mixing and mastering, and recording sessions led by Mikeall García.",
     ctaProject: "Tell me about your project",

@@ -97,7 +97,7 @@ export const es = {
     footer: "Vista previa privada · Millstone Core",
   },
   home: {
-    eyebrow: "Punta Cana · República Dominicana",
+    eyebrow: "República Dominicana",
     title: "Música hecha para ti.",
     lead: "Canciones a la medida, jingles, shows en vivo, mezcla y masterización y sesiones de grabación dirigidas por Mikeall García.",
     ctaProject: "Cuéntame tu proyecto",
