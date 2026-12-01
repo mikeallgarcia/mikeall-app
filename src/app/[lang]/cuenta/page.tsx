@@ -23,7 +23,8 @@ import { listPayments } from "@/lib/payments/data";
 import { quoteTotals } from "@/lib/requests/quote-math";
 import { pageI18n } from "@/lib/i18n/server";
 import { fmt, href } from "@/lib/i18n/config";
-import { money, shortDate } from "@/lib/format";
+import { price, shortDate } from "@/lib/format";
+import { getCurrency } from "@/lib/currency-server";
 import { cx } from "@/components/ui";
 import { RequestBadge } from "@/components/status";
 import type { OrderStatus } from "@/lib/types";
@@ -104,6 +105,7 @@ function CardTitle({
 
 export default async function AccountHome({ params }: { params: Promise<{ lang: string }> }) {
   const { lang, t } = await pageI18n(params);
+  const cur = await getCurrency();
   const en = lang === "en";
   const client = await currentClient();
   const [orders, requests, payments] = await Promise.all([
@@ -145,7 +147,7 @@ export default async function AccountHome({ params }: { params: Promise<{ lang: 
           <div className="relative flex flex-col gap-1.5">
             <span className="text-[14px] text-soft">{t.account.balanceDue}</span>
             <span className="font-display text-[34px] leading-none font-extrabold tabular-nums">
-              {money(balanceDue, lang)}
+              {price(balanceDue, lang, cur)}
             </span>
             <span className="text-[13px] text-muted">
               {balanceDue > 0
@@ -175,7 +177,7 @@ export default async function AccountHome({ params }: { params: Promise<{ lang: 
               <span className="text-[13px] font-semibold opacity-85">{t.account.pendingQuote}</span>
               <span className="font-display text-[22px] leading-tight font-extrabold">
                 {getService(pending.request.serviceSlug)?.title[lang]} ·{" "}
-                {money(quoteTotals(pending.quote.items, pending.quote.depositPercent).total, lang)}
+                {price(quoteTotals(pending.quote.items, pending.quote.depositPercent).total, lang, cur)}
               </span>
             </div>
             <ArrowRight size={22} aria-hidden className="relative transition group-hover:translate-x-1" />
@@ -257,7 +259,7 @@ export default async function AccountHome({ params }: { params: Promise<{ lang: 
                             due > 0 ? "text-warn" : "text-muted",
                           )}
                         >
-                          {due > 0 ? money(due, lang) : t.common.paid}
+                          {due > 0 ? price(due, lang, cur) : t.common.paid}
                         </span>
                       </span>
                     </span>
@@ -268,7 +270,7 @@ export default async function AccountHome({ params }: { params: Promise<{ lang: 
                           due > 0 ? "text-warn" : "text-muted",
                         )}
                       >
-                        {due > 0 ? money(due, lang) : t.common.paid}
+                        {due > 0 ? price(due, lang, cur) : t.common.paid}
                       </span>
                       <ChevronRight
                         size={20}
@@ -368,7 +370,7 @@ export default async function AccountHome({ params }: { params: Promise<{ lang: 
                       </span>
                     )}
                     <span className="w-20 text-right text-[15px] font-semibold tabular-nums">
-                      {money(p.amount, lang)}
+                      {price(p.amount, lang, cur)}
                     </span>
                   </li>
                 ))}

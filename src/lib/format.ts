@@ -1,4 +1,5 @@
 import { site } from "@/config/site";
+import { toPesos, type DisplayCurrency } from "@/config/currency";
 import { intlLocale, type Locale } from "@/lib/i18n/config";
 
 /** Montos en centavos → texto con moneda. */
@@ -8,6 +9,13 @@ export function money(cents: number, lang: Locale, currency: string = site.curre
     currency,
     maximumFractionDigits: cents % 100 === 0 ? 0 : 2,
   }).format(cents / 100);
+}
+
+/** Precio para el cliente en la moneda que eligió. Los montos siempre están en centavos de dólar. */
+export function price(cents: number, lang: Locale, cur: DisplayCurrency = "USD") {
+  if (cur === "DOP")
+    return `RD$${new Intl.NumberFormat(intlLocale(lang), { maximumFractionDigits: 0 }).format(toPesos(cents))}`;
+  return money(cents, lang);
 }
 
 export function shortDate(iso: string, lang: Locale) {

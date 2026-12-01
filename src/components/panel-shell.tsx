@@ -22,6 +22,7 @@ import { useI18n } from "./i18n-provider";
 import { LangSwitch } from "./lang-switch";
 import { ThemeToggle } from "./theme-toggle";
 import { cx } from "./ui";
+import { LogoMark } from "./wordmark";
 
 /** Panel de Mikeall (Project Dashboard). Misma estructura que el panel de dB Studios: barra lateral por áreas y barra inferior en móvil. */
 export function PanelShell({ newRequests, children }: { newRequests: number; children: React.ReactNode }) {
@@ -101,8 +102,8 @@ export function PanelShell({ newRequests, children }: { newRequests: number; chi
     <div className="flex min-h-dvh flex-col lg:flex-row">
       <aside className="sticky top-0 hidden h-dvh w-64 flex-none flex-col gap-7 overflow-y-auto border-r border-line bg-surface px-3 py-6 lg:flex">
         <Link href={href(lang, "/panel")} className="flex items-center gap-3 px-2">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-linear-to-br from-accent to-accent-deep font-display text-[20px] font-black text-on-accent shadow-lg shadow-accent/25">
-            M
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-linear-to-br from-accent to-accent-deep text-on-accent shadow-lg shadow-accent/25">
+            <LogoMark className="h-8" />
           </span>
           <span className="flex flex-col">
             <span className="text-[15px] font-bold">Mikeall García</span>

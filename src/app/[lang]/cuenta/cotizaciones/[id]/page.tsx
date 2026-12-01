@@ -6,7 +6,8 @@ import { getQuote, getRequest } from "@/lib/requests/data";
 import { quoteTotals } from "@/lib/requests/quote-math";
 import { pageI18n } from "@/lib/i18n/server";
 import { fmt, href } from "@/lib/i18n/config";
-import { money, shortDate } from "@/lib/format";
+import { price, shortDate } from "@/lib/format";
+import { getCurrency } from "@/lib/currency-server";
 import { Panel } from "@/components/ui";
 import { QuoteBadge } from "@/components/status";
 import { QuoteActions } from "@/components/quote-actions";
@@ -14,6 +15,7 @@ import { QuoteActions } from "@/components/quote-actions";
 export default async function QuotePage({ params }: { params: Promise<{ lang: string; id: string }> }) {
   const { id } = await params;
   const { lang, t } = await pageI18n(params);
+  const cur = await getCurrency();
   const quote = await getQuote(id);
   if (!quote) notFound();
   const request = await getRequest(quote.requestId);
@@ -57,7 +59,7 @@ export default async function QuotePage({ params }: { params: Promise<{ lang: st
               <tr key={i} className="border-t border-line">
                 <td className="py-3 pr-3">{item.description}</td>
                 <td className="py-3 text-right tabular-nums">{item.quantity}</td>
-                <td className="py-3 text-right tabular-nums">{money(item.quantity * item.unitPrice, lang)}</td>
+                <td className="py-3 text-right tabular-nums">{price(item.quantity * item.unitPrice, lang, cur)}</td>
               </tr>
             ))}
           </tbody>
@@ -67,20 +69,20 @@ export default async function QuotePage({ params }: { params: Promise<{ lang: st
                 {t.common.total}
               </th>
               <td className="pt-3 text-right font-display text-[22px] font-extrabold tabular-nums">
-                {money(totals.total, lang)}
+                {price(totals.total, lang, cur)}
               </td>
             </tr>
             <tr>
               <th scope="row" colSpan={2} className="pt-1 text-left font-normal text-muted">
                 {t.common.deposit} ({quote.depositPercent}%)
               </th>
-              <td className="pt-1 text-right tabular-nums">{money(totals.deposit, lang)}</td>
+              <td className="pt-1 text-right tabular-nums">{price(totals.deposit, lang, cur)}</td>
             </tr>
             <tr>
               <th scope="row" colSpan={2} className="pt-1 text-left font-normal text-muted">
                 {t.common.balance}
               </th>
-              <td className="pt-1 text-right tabular-nums">{money(totals.balance, lang)}</td>
+              <td className="pt-1 text-right tabular-nums">{price(totals.balance, lang, cur)}</td>
             </tr>
           </tfoot>
         </table>

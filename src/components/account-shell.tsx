@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { webHref } from "@/config/urls";
 import { href, stripLocale } from "@/lib/i18n/config";
-import { money } from "@/lib/format";
+import { CurrencySwitch, usePrice } from "./currency-switch";
 import { useI18n } from "./i18n-provider";
 import { LangSwitch } from "./lang-switch";
 import { ThemeToggle } from "./theme-toggle";
@@ -43,6 +43,7 @@ export function AccountShell({
   children: React.ReactNode;
 }) {
   const { lang, t } = useI18n();
+  const price = usePrice();
   const path = stripLocale(usePathname());
   const [menu, setMenu] = useState(false);
   const en = lang === "en";
@@ -75,7 +76,7 @@ export function AccountShell({
       {/* Barra lateral (escritorio) */}
       <aside className="sticky top-0 hidden h-dvh w-64 flex-none flex-col border-r border-line bg-surface lg:flex">
         <Link href={webHref(lang, "/")} aria-label="Mikeall García" className="flex h-16 items-center px-5">
-          <Wordmark className="text-[18px]" />
+          <Wordmark className="h-10" />
         </Link>
         <a
           href={webHref(lang, "/#cotizar")}
@@ -122,7 +123,7 @@ export function AccountShell({
             )}
             <span className="relative text-[11px] tracking-[0.14em] text-soft uppercase">{t.account.balanceDue}</span>
             <span className="relative font-display text-[28px] leading-none font-extrabold tabular-nums">
-              {money(balanceDue, lang)}
+              {price(balanceDue)}
             </span>
             <span className="relative text-[12px] text-muted">
               {balanceDue > 0
@@ -165,7 +166,7 @@ export function AccountShell({
         <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur-xl">
           <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6 lg:px-8">
             <Link href={webHref(lang, "/")} aria-label="Mikeall García" className="mr-auto lg:hidden">
-              <Wordmark className="text-[17px]" />
+              <Wordmark className="h-8" />
             </Link>
             <span className="mr-auto hidden text-[15px] font-semibold lg:block">
               {current?.label ?? t.account.title}
@@ -187,6 +188,7 @@ export function AccountShell({
               <span className="sm:hidden">Admin</span>
             </Link>
             <LangSwitch />
+            <CurrencySwitch />
             <ThemeToggle />
             <button
               type="button"

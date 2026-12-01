@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { CheckCircle2, CreditCard, Download, Lock, Send, Upload } from "lucide-react";
-import { money, fileSize } from "@/lib/format";
+import { fileSize } from "@/lib/format";
 import { fmt } from "@/lib/i18n/config";
 import { mockPaymentProvider } from "@/lib/payments/provider";
 import type { ClientFile } from "@/lib/types";
+import { usePrice } from "./currency-switch";
 import { useI18n } from "./i18n-provider";
 import { Button, inputClass, cx } from "./ui";
 
@@ -14,7 +15,8 @@ import { Button, inputClass, cx } from "./ui";
  * que vence (Client Files) solo si balance_due es 0.
  */
 export function DeliveryBox({ file, balance }: { file: ClientFile; balance: number }) {
-  const { lang, t } = useI18n();
+  const { t } = useI18n();
+  const price = usePrice();
   const [due, setDue] = useState(balance);
   const [paying, setPaying] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
@@ -64,7 +66,7 @@ export function DeliveryBox({ file, balance }: { file: ClientFile; balance: numb
       {locked && (
         <Button onClick={pay} disabled={paying} className="self-start">
           <CreditCard size={16} aria-hidden />
-          {paying ? t.master.paying : fmt(t.account.payBalance, { amount: money(due, lang) })}
+          {paying ? t.master.paying : fmt(t.account.payBalance, { amount: price(due) })}
         </Button>
       )}
       {!locked && (

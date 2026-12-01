@@ -3,7 +3,7 @@ import { listOrders } from "@/lib/orders/data";
 import { listPayments } from "@/lib/payments/data";
 import { pageI18n } from "@/lib/i18n/server";
 import { money, shortDate, nowMs } from "@/lib/format";
-import { ExampleTag, Panel, ScreenHeader, Stat } from "@/components/ui";
+import { Panel, ScreenHeader, Stat } from "@/components/ui";
 import { PaymentBadge } from "@/components/status";
 
 export default async function FinancePage({ params }: { params: Promise<{ lang: string }> }) {
@@ -27,9 +27,7 @@ export default async function FinancePage({ params }: { params: Promise<{ lang: 
 
   return (
     <div className="flex flex-col gap-6">
-      <ScreenHeader title={t.panel.nav.finance} lead={t.panel.finance.lead}>
-        <ExampleTag>{t.panel.exampleBanner}</ExampleTag>
-      </ScreenHeader>
+      <ScreenHeader title={t.panel.nav.finance} lead={t.panel.finance.lead} />
       <div className="grid gap-3 sm:grid-cols-3">
         <Stat label={t.panel.finance.collected} value={money(collected, lang)} />
         <Stat label={t.panel.finance.deposits} value={money(deposits, lang)} />

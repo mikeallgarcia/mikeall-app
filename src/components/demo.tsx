@@ -147,35 +147,90 @@ function WelcomeModal({
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-labelledby="welcome-title"
-      className="m-auto w-[min(100%-1.5rem,1180px)] max-w-none overflow-hidden rounded-3xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-black/80"
+      className="m-auto max-h-[94dvh] w-[min(100%_-_1.5rem,1600px,calc(160dvh_+_340px))] max-w-none overflow-hidden rounded-3xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-black/80"
     >
-      <div className="max-h-[94dvh] overflow-y-auto">
-        {/* El video manda: ocupa todo el ancho. Los precios van en la propuesta en PDF. */}
-        <div className="relative bg-black">
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label={t.common.close}
+        className="absolute top-3 right-3 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white backdrop-blur hover:bg-black/80"
+      >
+        <X size={20} aria-hidden />
+      </button>
+
+      {/* El video manda y nunca pasa de la altura de la pantalla. Los precios van en la propuesta en PDF. */}
+      <div className="grid max-h-[94dvh] overflow-y-auto lg:grid-cols-[minmax(0,1fr)_340px] lg:overflow-hidden">
+        <div className="flex items-center bg-black">
           <ProposalVideo />
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t.common.close}
-            className="absolute top-3 right-3 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white backdrop-blur hover:bg-black/80"
-          >
-            <X size={20} aria-hidden />
-          </button>
         </div>
 
-        <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12">
-          <div className="flex flex-col gap-4">
-            <p className="text-[12px] font-semibold tracking-[0.16em] text-accent-ink uppercase">{t.welcome.eyebrow}</p>
-            <h2
-              id="welcome-title"
-              className="font-display text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1] font-bold tracking-[-0.03em]"
-            >
-              {t.welcome.title}
-            </h2>
-            <p className="max-w-2xl text-[15px] leading-relaxed text-muted">{t.welcome.body}</p>
-            <div className="mt-2 flex flex-col gap-2">
+        <div className="relative">
+          <div className="flex flex-col gap-5 p-5 sm:p-7 lg:absolute lg:inset-0 lg:overflow-y-auto lg:p-6 lg:pt-14">
+            <div className="flex flex-col gap-3">
+              <p className="text-[12px] font-semibold tracking-[0.16em] text-accent-ink uppercase">
+                {t.welcome.eyebrow}
+              </p>
+              <h2
+                id="welcome-title"
+                className="font-display text-[clamp(1.6rem,2.4vw,2.1rem)] leading-[1.02] font-bold tracking-[-0.03em]"
+              >
+                {t.welcome.title}
+              </h2>
+              <p className="text-[14px] leading-relaxed text-muted">{t.welcome.body}</p>
+            </div>
+
+            <div className="flex flex-col gap-2.5">
+              {surface === "web" ? (
+                <button
+                  type="button"
+                  onClick={onClose}
+                  autoFocus
+                  className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 text-[14px] font-semibold text-on-accent hover:brightness-110"
+                >
+                  {t.welcome.enter}
+                  <ArrowRight size={16} aria-hidden />
+                </button>
+              ) : (
+                <Link
+                  href={webHref(lang, "/")}
+                  autoFocus
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-5 text-[14px] font-semibold text-on-accent hover:brightness-110"
+                >
+                  {t.welcome.enter}
+                  <ArrowRight size={16} aria-hidden />
+                </Link>
+              )}
+              <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-1">
+                <Link
+                  href={appHref(lang, "/cuenta")}
+                  onClick={onClose}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-3 text-[14px] font-semibold hover:border-ink"
+                >
+                  <UserRound size={16} aria-hidden />
+                  {t.demo.client}
+                </Link>
+                <Link
+                  href={appHref(lang, "/panel")}
+                  onClick={onClose}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-3 text-[14px] font-semibold hover:border-ink"
+                >
+                  <LayoutDashboard size={16} aria-hidden />
+                  {t.demo.panel}
+                </Link>
+              </div>
+              <a
+                href={webAsset(proposal.pdfUrl)}
+                download
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-5 text-[14px] font-semibold hover:border-ink"
+              >
+                <Download size={16} aria-hidden />
+                {t.welcome.download}
+              </a>
+            </div>
+
+            <div className="flex flex-col gap-2 border-t border-line pt-4">
               <p className="text-[13px] font-semibold text-soft">{t.welcome.tour}</p>
-              <ol className="flex flex-col gap-2 text-[14px] text-muted">
+              <ol className="flex flex-col gap-2 text-[13px] text-muted">
                 {[t.welcome.tourSite, t.welcome.tourClient, t.welcome.tourPanel].map((line, i) => (
                   <li key={i} className="flex gap-3">
                     <span className="font-display font-extrabold text-accent-ink tabular-nums">0{i + 1}</span>
@@ -184,56 +239,8 @@ function WelcomeModal({
                 ))}
               </ol>
             </div>
-          </div>
 
-          <div className="flex flex-col gap-2.5 lg:pt-1">
-            {surface === "web" ? (
-              <button
-                type="button"
-                onClick={onClose}
-                autoFocus
-                className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 text-[14px] font-semibold text-on-accent hover:brightness-110"
-              >
-                {t.welcome.enter}
-                <ArrowRight size={16} aria-hidden />
-              </button>
-            ) : (
-              <Link
-                href={webHref(lang, "/")}
-                autoFocus
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-5 text-[14px] font-semibold text-on-accent hover:brightness-110"
-              >
-                {t.welcome.enter}
-                <ArrowRight size={16} aria-hidden />
-              </Link>
-            )}
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              <Link
-                href={appHref(lang, "/cuenta")}
-                onClick={onClose}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-4 text-[14px] font-semibold hover:border-ink"
-              >
-                <UserRound size={16} aria-hidden />
-                {t.demo.client}
-              </Link>
-              <Link
-                href={appHref(lang, "/panel")}
-                onClick={onClose}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-4 text-[14px] font-semibold hover:border-ink"
-              >
-                <LayoutDashboard size={16} aria-hidden />
-                {t.demo.panel}
-              </Link>
-            </div>
-            <a
-              href={webAsset(proposal.pdfUrl)}
-              download
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-5 text-[14px] font-semibold hover:border-ink"
-            >
-              <Download size={16} aria-hidden />
-              {t.welcome.download}
-            </a>
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[12px] text-faint">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-faint">
               <span>{t.demo.bar}</span>
               {gated && (
                 <a href={`${WEB_URL}/acceso/salir`} className="inline-flex items-center gap-1.5 hover:text-ink">

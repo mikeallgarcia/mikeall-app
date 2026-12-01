@@ -6,7 +6,7 @@ import { pageI18n } from "@/lib/i18n/server";
 import { href } from "@/lib/i18n/config";
 import { fileSize, shortDate } from "@/lib/format";
 import { files as policy } from "@/config/site";
-import { EmptyState, ExampleTag, Panel } from "@/components/ui";
+import { EmptyState, Panel } from "@/components/ui";
 
 export default async function FilesPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang, t } = await pageI18n(params);
@@ -16,7 +16,6 @@ export default async function FilesPage({ params }: { params: Promise<{ lang: st
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-[clamp(2rem,6vw,3rem)] leading-none font-extrabold">{t.account.nav.files}</h1>
-        <ExampleTag>{t.common.exampleFiles}</ExampleTag>
       </div>
       <p className="flex items-center gap-2 text-[13px] text-muted">
         <Lock size={14} aria-hidden />

@@ -3,15 +3,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, CreditCard } from "lucide-react";
-import { money } from "@/lib/format";
 import { fmt, href } from "@/lib/i18n/config";
 import { mockPaymentProvider } from "@/lib/payments/provider";
+import { usePrice } from "./currency-switch";
 import { useI18n } from "./i18n-provider";
 import { Button } from "./ui";
 
 /** Aceptar una cotización y pagar el depósito (simulado). Fase 1: server action que crea el pedido y abre el checkout. */
 export function QuoteActions({ quoteId, deposit, disabled }: { quoteId: string; deposit: number; disabled: boolean }) {
   const { lang, t } = useI18n();
+  const price = usePrice();
   const [state, setState] = useState<"idle" | "paying" | "accepted" | "declined">("idle");
 
   async function accept() {
@@ -49,7 +50,7 @@ export function QuoteActions({ quoteId, deposit, disabled }: { quoteId: string; 
     <div className="flex flex-col gap-3 sm:flex-row">
       <Button onClick={accept} disabled={disabled || state === "paying"} className="min-h-12 flex-1">
         <CreditCard size={16} aria-hidden />
-        {state === "paying" ? t.master.paying : fmt(t.account.accept, { amount: money(deposit, lang) })}
+        {state === "paying" ? t.master.paying : fmt(t.account.accept, { amount: price(deposit) })}
       </Button>
       <Button
         variant="ghost"

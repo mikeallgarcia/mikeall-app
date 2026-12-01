@@ -7,7 +7,7 @@ import { WEB_URL, webHref } from "@/config/urls";
 import { createWork, deleteWork, reorderWorks, updateWork, type WorkForm } from "@/app/[lang]/panel/portafolio/actions";
 import type { Work, WorkCategory } from "@/lib/types";
 import { useI18n } from "./i18n-provider";
-import { ExampleTag, cx } from "./ui";
+import { cx } from "./ui";
 
 /**
  * Portafolio que se ve en la web, manejado desde el panel: crear, editar, ocultar, destacar, ordenar y borrar.
@@ -201,7 +201,6 @@ export function PortfolioManager({ works: initial, offline }: { works: Work[]; o
                       ? " · Video"
                       : ""}
                   {w.clientName ? ` · ${w.clientName}` : ""}
-                  {!w.real && <ExampleTag>{t.common.example}</ExampleTag>}
                   {hidden && (
                     <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-soft">
                       {en ? "Hidden" : "Oculto"}

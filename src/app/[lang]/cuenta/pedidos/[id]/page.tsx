@@ -6,9 +6,10 @@ import { currentClient } from "@/lib/clients/data";
 import { filesForOrder, getOrder, revisionsForOrder } from "@/lib/orders/data";
 import { pageI18n } from "@/lib/i18n/server";
 import { fmt, href } from "@/lib/i18n/config";
-import { fileSize, money, shortDate } from "@/lib/format";
+import { fileSize, price, shortDate } from "@/lib/format";
+import { getCurrency } from "@/lib/currency-server";
 import type { OrderStatus } from "@/lib/types";
-import { Badge, ExampleTag, Panel, cx } from "@/components/ui";
+import { Badge, Panel, cx } from "@/components/ui";
 import { OrderBadge } from "@/components/status";
 import { DeliveryBox, RevisionForm, UploadMore } from "@/components/order-client";
 
@@ -24,6 +25,7 @@ const STEP_INDEX: Record<OrderStatus, number> = {
 export default async function OrderPage({ params }: { params: Promise<{ lang: string; id: string }> }) {
   const { id } = await params;
   const { lang, t } = await pageI18n(params);
+  const cur = await getCurrency();
   const [order, client] = await Promise.all([getOrder(id), currentClient()]);
   // Un cliente solo ve sus pedidos. Fase 1: además lo garantiza RLS en la base.
   if (!order || order.clientId !== client.id) notFound();
@@ -55,7 +57,6 @@ export default async function OrderPage({ params }: { params: Promise<{ lang: st
           <h1 className="font-display text-[clamp(1.8rem,5vw,2.8rem)] leading-none font-extrabold">{order.title}</h1>
         </div>
         <div className="flex items-center gap-2">
-          <ExampleTag>{t.common.exampleFiles}</ExampleTag>
           <OrderBadge status={order.status} t={t} />
         </div>
       </div>
@@ -88,15 +89,17 @@ export default async function OrderPage({ params }: { params: Promise<{ lang: st
         <dl className="grid grid-cols-3 gap-4 border-t border-line pt-4 text-[14px]">
           <div>
             <dt className="text-muted">{t.common.total}</dt>
-            <dd className="font-semibold tabular-nums">{money(order.total, lang)}</dd>
+            <dd className="font-semibold tabular-nums">{price(order.total, lang, cur)}</dd>
           </div>
           <div>
             <dt className="text-muted">{t.common.paid}</dt>
-            <dd className="font-semibold tabular-nums">{money(order.paid, lang)}</dd>
+            <dd className="font-semibold tabular-nums">{price(order.paid, lang, cur)}</dd>
           </div>
           <div>
             <dt className="text-muted">{t.common.balance}</dt>
-            <dd className={cx("font-semibold tabular-nums", balance > 0 && "text-warn")}>{money(balance, lang)}</dd>
+            <dd className={cx("font-semibold tabular-nums", balance > 0 && "text-warn")}>
+              {price(balance, lang, cur)}
+            </dd>
           </div>
         </dl>
       </Panel>

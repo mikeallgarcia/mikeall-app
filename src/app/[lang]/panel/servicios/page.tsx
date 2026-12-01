@@ -1,16 +1,14 @@
 import { activeServices } from "@/config/services";
 import { pageI18n } from "@/lib/i18n/server";
 import { money } from "@/lib/format";
-import { ExampleTag, Panel, ScreenHeader } from "@/components/ui";
+import { Panel, ScreenHeader } from "@/components/ui";
 
 export default async function PanelServices({ params }: { params: Promise<{ lang: string }> }) {
   const { lang, t } = await pageI18n(params);
   const services = activeServices();
   return (
     <div className="flex flex-col gap-6">
-      <ScreenHeader title={t.panel.nav.services} lead={t.panel.servicesLead}>
-        <ExampleTag>{t.common.priceExample}</ExampleTag>
-      </ScreenHeader>
+      <ScreenHeader title={t.panel.nav.services} lead={t.panel.servicesLead} />
       <Panel>
         <div className="-mx-1 overflow-x-auto px-1">
           <table className="w-full min-w-[720px] text-[14px]">
