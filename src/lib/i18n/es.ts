@@ -78,6 +78,7 @@ export const es = {
     optional: "Opcional: desarrollo continuo {monthly} al mes",
     oneLine: "Una sola fase. Construido sobre Millstone Core.",
     download: "Descargar propuesta (PDF)",
+    downloadQuote: "Descargar cotización (PDF)",
     enter: "Entrar al sitio",
     videoFallback: "El video no se pudo cargar.",
     videoLabel: "Video de presentación",

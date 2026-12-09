@@ -79,6 +79,7 @@ export const en: Dict = {
     optional: "Optional: ongoing development {monthly} per month",
     oneLine: "A single phase. Built on Millstone Core.",
     download: "Download proposal (PDF)",
+    downloadQuote: "Download quote (PDF)",
     enter: "Enter the site",
     videoFallback: "The video could not load.",
     videoLabel: "Presentation video",

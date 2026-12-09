@@ -4,6 +4,8 @@
  */
 export const proposal = {
   pdfUrl: "/propuesta-mikeall-garcia.pdf",
+  /** Cotización tradicional (carta, partidas y firma). Fuente en docs/cotizacion/cotizacion.html de la web. */
+  quoteUrl: "/cotizacion-mikeall-garcia.pdf",
   videoUrl: "/video/propuesta.mp4",
   videoPoster: "/images/propuesta-poster.jpg",
   currency: "USD",

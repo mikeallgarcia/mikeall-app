@@ -59,3 +59,40 @@ export function CurrencySwitch({ className }: { className?: string }) {
     </button>
   );
 }
+
+/** Selector pequeño US$ | RD$ con las dos opciones a la vista. Para espacios como el resumen del cotizador. */
+export function CurrencyToggle({ className }: { className?: string }) {
+  const { lang } = useI18n();
+  const cur = useCurrency();
+  const router = useRouter();
+  return (
+    <div
+      role="group"
+      aria-label={lang === "en" ? "Currency" : "Moneda"}
+      className={
+        className ??
+        "inline-flex flex-none items-center rounded-full border border-line p-0.5 text-[11px] font-semibold"
+      }
+    >
+      {(["USD", "DOP"] as const).map((option) => (
+        <button
+          key={option}
+          type="button"
+          aria-pressed={cur === option}
+          onClick={() => {
+            if (cur === option) return;
+            applyCurrency(option);
+            router.refresh();
+          }}
+          className={
+            cur === option
+              ? "cursor-default rounded-full bg-surface-2 px-2.5 py-1 text-ink"
+              : "cursor-pointer rounded-full px-2.5 py-1 text-faint transition hover:text-ink"
+          }
+        >
+          {option === "USD" ? "US$" : "RD$"}
+        </button>
+      ))}
+    </div>
+  );
+}

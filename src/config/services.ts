@@ -49,7 +49,7 @@ export const services: Service[] = [
     },
     revisionsIncluded: 2,
     turnaroundDays: 21,
-    image: "/images/evento-2787.jpg",
+    image: "/images/fotos/cancion.jpg",
     status: "active",
     fields: [
       {
@@ -147,7 +147,7 @@ export const services: Service[] = [
     },
     revisionsIncluded: 2,
     turnaroundDays: 10,
-    image: "/images/evento-2782.jpg",
+    image: "/images/fotos/jingle.jpg",
     status: "active",
     fields: [
       { key: "brand", label: { es: "Marca o empresa", en: "Brand or company" }, type: "text", required: true },
@@ -218,7 +218,7 @@ export const services: Service[] = [
     },
     revisionsIncluded: null,
     turnaroundDays: null,
-    image: "/images/evento-2793.jpg",
+    image: "/images/fotos/en-vivo.jpg",
     status: "active",
     fields: [
       { key: "date", label: { es: "Fecha del evento", en: "Event date" }, type: "date", required: true },
@@ -365,7 +365,7 @@ export const services: Service[] = [
     },
     revisionsIncluded: null,
     turnaroundDays: null,
-    image: "/images/evento-2787.jpg",
+    image: "/images/fotos/sesion.jpg",
     status: "active",
     fields: [
       {
