@@ -33,7 +33,12 @@ const sessionTone: Record<SessionStatus, Tone> = {
   canceled: "bad",
   no_show: "bad",
 };
-const paymentTone: Record<Payment["status"], Tone> = { succeeded: "good", pending: "warn", refunded: "bad" };
+const paymentTone: Record<Payment["status"], Tone> = {
+  succeeded: "good",
+  pending: "warn",
+  rejected: "bad",
+  refunded: "bad",
+};
 
 export const RequestBadge = ({ status, t }: { status: RequestStatus; t: Dict }) => (
   <Badge tone={requestTone[status]}>{t.status.request[status]}</Badge>

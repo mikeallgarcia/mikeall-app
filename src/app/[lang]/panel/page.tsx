@@ -30,6 +30,7 @@ import { href, type Locale } from "@/lib/i18n/config";
 import { money, shortDate, time, nowMs } from "@/lib/format";
 import { cx } from "@/components/ui";
 import type { OrderStatus } from "@/lib/types";
+import { TransferReview, type PendingTransfer } from "@/components/transfer-review";
 
 /* ───── Piezas del panel ───── */
 
@@ -192,6 +193,22 @@ export default async function PanelToday({ params }: { params: Promise<{ lang: s
   const week = payments.filter((p) => p.status === "succeeded" && now - Date.parse(p.createdAt) < 7 * 86400_000);
   const weekTotal = week.reduce((s, p) => s + p.amount, 0);
   const webOrders = orders.filter((o) => o.source === "web").slice(0, 3);
+  // Transferencias con comprobante que Mikeall tiene que confirmar.
+  const transfers: PendingTransfer[] = live.payments
+    .filter((p) => p.status === "pending" && p.method === "transfer" && p.receipt)
+    .map((p) => {
+      const order = live.orders.find((o) => o.id === p.orderId);
+      return {
+        id: p.id,
+        clientName: p.clientName,
+        orderNumber: order?.number ?? "",
+        orderTitle: order?.title ?? "",
+        kindLabel: t.status.paymentKind[p.kind],
+        amount: money(p.amount, lang),
+        date: shortDate(p.createdAt, lang),
+        receipt: p.receipt ?? "",
+      };
+    });
 
   // Lo de hoy sale de la misma agenda que Mikeall mueve en "Agenda" (sesiones, llamadas y shows).
   type TodayItem = {
@@ -248,6 +265,8 @@ export default async function PanelToday({ params }: { params: Promise<{ lang: s
           }).format(new Date(now))}
         </p>
       </div>
+
+      <TransferReview items={transfers} />
 
       {/* Cifras del día */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">

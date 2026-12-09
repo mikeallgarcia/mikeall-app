@@ -237,7 +237,7 @@ export const es = {
     items: [
       {
         q: "¿Cómo se paga?",
-        a: "En línea con tarjeta. Los servicios por cotización se empiezan con un depósito y el saldo se paga antes de la entrega final.",
+        a: "Con tarjeta en línea o por transferencia bancaria, subiendo el comprobante en tu cuenta. Los servicios por cotización se empiezan con un depósito y el saldo se paga antes de la entrega final.",
       },
       {
         q: "¿Las sesiones son alquiler del estudio?",
@@ -318,7 +318,7 @@ export const es = {
       canceled: "Cancelada",
       no_show: "No vino",
     },
-    payment: { succeeded: "Cobrado", pending: "Pendiente", refunded: "Reembolsado" },
+    payment: { succeeded: "Cobrado", pending: "Por confirmar", rejected: "Rechazado", refunded: "Reembolsado" },
     paymentKind: { deposit: "Depósito", balance: "Saldo", full: "Pago completo" },
     fileRole: { source: "Material", reference: "Referencia", delivery: "Entrega", preview: "Vista previa" },
   },

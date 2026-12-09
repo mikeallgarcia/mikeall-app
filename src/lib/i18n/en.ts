@@ -238,7 +238,7 @@ export const en: Dict = {
     items: [
       {
         q: "How do I pay?",
-        a: "Online by card. Quoted services start with a deposit and the balance is paid before final delivery.",
+        a: "By card online or by bank transfer, uploading the receipt in your account. Quoted services start with a deposit and the balance is paid before final delivery.",
       },
       {
         q: "Are sessions a studio rental?",
@@ -319,7 +319,7 @@ export const en: Dict = {
       canceled: "Canceled",
       no_show: "No-show",
     },
-    payment: { succeeded: "Collected", pending: "Pending", refunded: "Refunded" },
+    payment: { succeeded: "Collected", pending: "To confirm", rejected: "Rejected", refunded: "Refunded" },
     paymentKind: { deposit: "Deposit", balance: "Balance", full: "Full payment" },
     fileRole: { source: "Source", reference: "Reference", delivery: "Delivery", preview: "Preview" },
   },

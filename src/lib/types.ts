@@ -173,8 +173,12 @@ export type Payment = {
   clientName: string;
   kind: "deposit" | "balance" | "full";
   amount: number;
-  provider: "stripe" | "mock";
-  status: "succeeded" | "pending" | "refunded";
+  provider: "stripe" | "mock" | "transfer";
+  /** pending: transferencia con comprobante, esperando que Mikeall la confirme. */
+  status: "succeeded" | "pending" | "rejected" | "refunded";
+  method?: "card" | "transfer";
+  /** Imagen del comprobante de transferencia (en el demo, data URL; en Fase 1, archivo privado en Storage). */
+  receipt?: string;
   createdAt: string;
 };
 
