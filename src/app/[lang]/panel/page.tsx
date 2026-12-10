@@ -72,14 +72,10 @@ function Card({ children, className }: { children: React.ReactNode; className?: 
   return (
     <section
       className={cx(
-        "relative flex min-w-0 flex-col gap-4 overflow-hidden rounded-3xl border border-line bg-linear-to-b from-surface to-canvas p-5 sm:p-6",
+        "relative flex min-w-0 flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-5 sm:p-6",
         className,
       )}
     >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -top-24 -left-24 h-56 w-56 rounded-full bg-accent/8 blur-3xl"
-      />
       {children}
     </section>
   );
@@ -88,7 +84,7 @@ function Card({ children, className }: { children: React.ReactNode; className?: 
 function CardHead({ title, link, label }: { title: string; link?: string; label?: string }) {
   return (
     <div className="relative flex items-center justify-between gap-3">
-      <h2 className="font-display text-[20px] font-bold tracking-[-0.01em]">{title}</h2>
+      <h2 className="text-[20px] font-semibold tracking-[-0.01em]">{title}</h2>
       {link && label && (
         <Link href={link} className="text-[14px] font-semibold text-accent-ink hover:underline">
           {label}
@@ -138,14 +134,14 @@ function StatCard({
     <Link
       href={link}
       className={cx(
-        "group relative flex min-w-0 flex-col gap-3 overflow-hidden rounded-3xl border border-line bg-linear-to-b from-surface to-canvas p-4 transition hover:border-line-strong xl:p-5",
+        "group relative flex min-w-0 flex-col gap-3 overflow-hidden rounded-2xl border border-line bg-surface p-4 transition hover:border-line-strong xl:p-5",
         wide && "col-span-2 md:col-span-2 lg:col-span-1",
       )}
     >
       <IconTile Icon={Icon} tone={tone.tile} />
       <span className="flex min-w-0 flex-col gap-1">
         <span className="min-h-[2.1rem] text-[13px] leading-tight text-soft">{label}</span>
-        <span className="font-display text-[28px] leading-none font-extrabold whitespace-nowrap tabular-nums lg:text-[24px] xl:text-[30px]">
+        <span className="text-[28px] leading-none font-semibold tracking-[-0.02em] whitespace-nowrap tabular-nums lg:text-[24px] xl:text-[30px]">
           {value}
         </span>
       </span>
@@ -253,7 +249,7 @@ export default async function PanelToday({ params }: { params: Promise<{ lang: s
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-1.5">
-        <h1 className="font-display text-[clamp(2rem,4.5vw,3.1rem)] leading-none font-extrabold tracking-[-0.03em]">
+        <h1 className="text-[clamp(2rem,4.5vw,3.1rem)] leading-none font-semibold tracking-[-0.03em]">
           {greeting(lang, local.getUTCHours())}
         </h1>
         <p className="text-[16px] text-muted first-letter:uppercase">
@@ -330,7 +326,7 @@ export default async function PanelToday({ params }: { params: Promise<{ lang: s
                   key={o.id}
                   className="grid grid-cols-[auto_1fr] items-center gap-4 sm:grid-cols-[auto_1fr_auto] sm:gap-6"
                 >
-                  <span className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-line bg-linear-to-br from-accent/20 via-canvas to-canvas sm:h-24 sm:w-28">
+                  <span className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl border border-line bg-canvas sm:h-24 sm:w-28">
                     <span aria-hidden className="hidden h-8 items-center gap-[3px] sm:flex">
                       {WAVE.map((h, i) => (
                         <span key={i} className="w-[2px] rounded-full bg-accent-ink/85" style={{ height: `${h}px` }} />
@@ -341,7 +337,7 @@ export default async function PanelToday({ params }: { params: Promise<{ lang: s
                     </span>
                   </span>
                   <span className="flex min-w-0 flex-col gap-1.5">
-                    <span className="font-display text-[19px] leading-snug font-bold">{o.title}</span>
+                    <span className="text-[19px] leading-snug font-semibold">{o.title}</span>
                     <span className="text-[14px] text-muted">
                       {o.number} · {clientName(o.clientId)} · {time(o.createdAt, lang)}
                     </span>
@@ -357,9 +353,7 @@ export default async function PanelToday({ params }: { params: Promise<{ lang: s
                   </span>
                   <span className="col-span-2 flex flex-col gap-2 sm:col-span-1 sm:w-80 sm:items-end">
                     <span className="flex items-baseline gap-2 sm:flex-col sm:items-end sm:gap-0">
-                      <span className="font-display text-[22px] font-extrabold tabular-nums">
-                        {money(o.paid, lang)}
-                      </span>
+                      <span className="text-[22px] font-semibold tabular-nums">{money(o.paid, lang)}</span>
                       <span className="text-[13px] text-muted">
                         {en ? "of" : "de"} {money(o.total, lang)}
                       </span>

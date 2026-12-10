@@ -39,39 +39,27 @@ const SERVICE_ICON: Record<string, typeof Mic2> = {
 };
 
 /** Avance aproximado de cada estado, para la línea de progreso del pedido. */
-const PROGRESS: Record<OrderStatus, number> = {
-  awaiting_deposit: 8,
-  in_progress: 45,
-  in_review: 72,
-  delivered: 92,
-  completed: 100,
-  canceled: 0,
-};
-const STATUS_COLOR: Record<OrderStatus, { dot: string; text: string; bar: string }> = {
-  awaiting_deposit: { dot: "bg-warn", text: "text-warn", bar: "from-warn/80 to-warn/20" },
-  in_progress: { dot: "bg-accent", text: "text-accent-ink", bar: "from-accent to-accent/20" },
-  in_review: { dot: "bg-warn", text: "text-warn", bar: "from-warn/80 to-warn/20" },
-  delivered: { dot: "bg-good", text: "text-good", bar: "from-good/80 to-good/20" },
-  completed: { dot: "bg-good", text: "text-good", bar: "from-good/80 to-good/20" },
-  canceled: { dot: "bg-bad", text: "text-bad", bar: "from-bad/60 to-bad/10" },
+const STATUS_COLOR: Record<OrderStatus, { dot: string; text: string }> = {
+  awaiting_deposit: { dot: "bg-warn", text: "text-warn" },
+  in_progress: { dot: "bg-accent", text: "text-accent-ink" },
+  in_review: { dot: "bg-warn", text: "text-warn" },
+  delivered: { dot: "bg-good", text: "text-good" },
+  completed: { dot: "bg-good", text: "text-good" },
+  canceled: { dot: "bg-bad", text: "text-bad" },
 };
 
 /** Barras fijas para la miniatura (siempre iguales, no se animan). */
 const WAVE = [6, 12, 9, 18, 26, 14, 30, 22, 36, 24, 16, 28, 20, 12, 22, 10, 16, 8];
 
-/** Tarjeta con el degradado del área del cliente. */
+/** Tarjeta plana del área del cliente: superficie sólida y borde fino. */
 function Card({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <section
       className={cx(
-        "relative flex min-w-0 flex-col gap-5 overflow-hidden rounded-3xl border border-line bg-linear-to-b from-surface to-canvas p-5 sm:p-6",
+        "relative flex min-w-0 flex-col gap-5 overflow-hidden rounded-2xl border border-line bg-surface p-5 sm:p-6",
         className,
       )}
     >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -top-24 -left-24 h-56 w-56 rounded-full bg-accent/10 blur-3xl"
-      />
       {children}
     </section>
   );
@@ -87,12 +75,12 @@ function CardTitle({
   children: React.ReactNode;
 }) {
   return (
-    <h2 className="relative flex items-center gap-3 font-display text-[20px] font-bold tracking-[-0.01em]">
+    <h2 className="relative flex items-center gap-3 text-[20px] font-semibold tracking-[-0.01em]">
       {Icon && (
         <span
           className={cx(
-            "flex h-10 w-10 items-center justify-center rounded-full",
-            tone === "good" ? "bg-good/15 text-good" : "bg-accent/15 text-accent-ink",
+            "flex h-10 w-10 items-center justify-center rounded-xl",
+            tone === "good" ? "bg-good/12 text-good" : "bg-accent/12 text-accent-ink",
           )}
         >
           <Icon size={18} aria-hidden />
@@ -125,7 +113,7 @@ export default async function AccountHome({ params }: { params: Promise<{ lang: 
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col items-start gap-3">
-          <h1 className="font-display text-[clamp(2.2rem,6vw,3.4rem)] leading-none font-extrabold tracking-[-0.03em]">
+          <h1 className="text-[clamp(2.2rem,5.5vw,3.2rem)] leading-none font-semibold tracking-[-0.03em]">
             {fmt(t.account.hello, { name: client.name.split(" ")[0] })}
           </h1>
         </div>
@@ -139,14 +127,10 @@ export default async function AccountHome({ params }: { params: Promise<{ lang: 
 
       {/* Saldo y cotización pendiente */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="relative flex items-center justify-between gap-4 overflow-hidden rounded-3xl border border-accent/25 bg-linear-to-br from-accent/20 via-surface to-surface p-6">
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -top-16 -left-10 h-40 w-40 rounded-full bg-accent/25 blur-3xl"
-          />
+        <div className="relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-6">
           <div className="relative flex flex-col gap-1.5">
             <span className="text-[14px] text-soft">{t.account.balanceDue}</span>
-            <span className="font-display text-[34px] leading-none font-extrabold tabular-nums">
+            <span className="text-[34px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
               {price(balanceDue, lang, cur)}
             </span>
             <span className="text-[13px] text-muted">
@@ -159,7 +143,7 @@ export default async function AccountHome({ params }: { params: Promise<{ lang: 
                   : "Estás al día"}
             </span>
           </div>
-          <span className="relative flex h-16 w-16 flex-none items-center justify-center rounded-full border border-accent/30 bg-canvas/40 text-soft">
+          <span className="relative flex h-16 w-16 flex-none items-center justify-center rounded-full border border-line-strong bg-canvas/40 text-soft">
             <Wallet size={24} aria-hidden />
           </span>
         </div>
@@ -167,15 +151,11 @@ export default async function AccountHome({ params }: { params: Promise<{ lang: 
         {pending?.quote && (
           <Link
             href={href(lang, `/cuenta/cotizaciones/${pending.quote.id}`)}
-            className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-3xl bg-linear-to-br from-accent to-accent-deep p-6 text-on-accent"
+            className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-linear-to-r from-accent-deep to-accent p-6 text-on-accent transition hover:brightness-110"
           >
-            <span
-              aria-hidden
-              className="pointer-events-none absolute -right-10 -bottom-16 h-44 w-44 rounded-full bg-white/15 blur-3xl"
-            />
             <div className="relative flex flex-col gap-1.5">
               <span className="text-[13px] font-semibold opacity-85">{t.account.pendingQuote}</span>
-              <span className="font-display text-[22px] leading-tight font-extrabold">
+              <span className="text-[24px] leading-tight font-semibold tracking-[-0.01em]">
                 {getService(pending.request.serviceSlug)?.title[lang]} ·{" "}
                 {price(quoteTotals(pending.quote.items, pending.quote.depositPercent).total, lang, cur)}
               </span>
@@ -213,7 +193,7 @@ export default async function AccountHome({ params }: { params: Promise<{ lang: 
                     href={href(lang, `/cuenta/pedidos/${o.id}`)}
                     className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 rounded-2xl border border-transparent p-2 transition hover:border-line hover:bg-surface-2/40 sm:gap-6"
                   >
-                    <span className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-line bg-linear-to-br from-accent/15 via-canvas to-canvas sm:h-24 sm:w-32">
+                    <span className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl border border-line bg-canvas sm:h-24 sm:w-36">
                       <span aria-hidden className="hidden h-10 items-center gap-[3px] sm:flex">
                         {WAVE.map((h, i) => (
                           <span
@@ -228,7 +208,7 @@ export default async function AccountHome({ params }: { params: Promise<{ lang: 
                       </span>
                     </span>
                     <span className="flex min-w-0 flex-col gap-1.5">
-                      <span className="line-clamp-2 font-display text-[17px] leading-snug font-bold tracking-[-0.01em] sm:text-[18px]">
+                      <span className="line-clamp-2 text-[17px] leading-snug font-semibold tracking-[-0.01em] sm:text-[19px]">
                         {o.title}
                       </span>
                       <span className="truncate text-[14px] text-muted">
@@ -245,18 +225,9 @@ export default async function AccountHome({ params }: { params: Promise<{ lang: 
                           {t.status.order[o.status]}
                         </span>
                         <span
-                          aria-hidden
-                          className="hidden h-px max-w-md flex-1 overflow-hidden rounded-full bg-line sm:block"
-                        >
-                          <span
-                            className={cx("block h-full bg-linear-to-r", color.bar)}
-                            style={{ width: `${PROGRESS[o.status]}%` }}
-                          />
-                        </span>
-                        <span
                           className={cx(
                             "ml-auto text-[15px] font-semibold whitespace-nowrap tabular-nums sm:hidden",
-                            due > 0 ? "text-warn" : "text-muted",
+                            due > 0 ? "text-ink" : "text-muted",
                           )}
                         >
                           {due > 0 ? price(due, lang, cur) : t.common.paid}
@@ -267,7 +238,7 @@ export default async function AccountHome({ params }: { params: Promise<{ lang: 
                       <span
                         className={cx(
                           "hidden text-[16px] font-semibold whitespace-nowrap tabular-nums sm:block",
-                          due > 0 ? "text-warn" : "text-muted",
+                          due > 0 ? "text-ink" : "text-muted",
                         )}
                       >
                         {due > 0 ? price(due, lang, cur) : t.common.paid}

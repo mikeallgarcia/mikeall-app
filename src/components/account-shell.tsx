@@ -96,7 +96,7 @@ export function AccountShell({
                 className={cx(
                   "flex min-h-11 items-center gap-3 rounded-xl px-3 text-[14px] font-medium transition",
                   on
-                    ? "bg-linear-to-r from-accent-tint to-transparent text-ink shadow-[inset_3px_0_0_var(--accent)]"
+                    ? "bg-surface-2 text-ink shadow-[inset_3px_0_0_var(--accent)]"
                     : "text-muted hover:bg-surface-2 hover:text-ink",
                 )}
               >
@@ -110,17 +110,9 @@ export function AccountShell({
           <div
             className={cx(
               "relative flex flex-col gap-1.5 overflow-hidden rounded-2xl border p-4",
-              balanceDue > 0
-                ? "border-accent/40 bg-linear-to-br from-accent/25 via-surface to-surface"
-                : "border-line bg-canvas",
+              balanceDue > 0 ? "border-accent/45 bg-surface" : "border-line bg-canvas",
             )}
           >
-            {balanceDue > 0 && (
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -top-10 -left-8 h-28 w-28 rounded-full bg-accent/25 blur-2xl"
-              />
-            )}
             <span className="relative text-[11px] tracking-[0.14em] text-soft uppercase">{t.account.balanceDue}</span>
             <span className="relative font-display text-[28px] leading-none font-extrabold tabular-nums">
               {price(balanceDue)}

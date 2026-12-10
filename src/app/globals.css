@@ -43,12 +43,12 @@
   --faint: #79727a;
   --line: #2a262b;
   --line-strong: #3d383e;
-  /* Botones con texto blanco: este tono de rosado da contraste AA (4.5:1) con blanco. */
-  --accent: #e0177c;
-  --accent-ink: #ff6fb3;
-  --accent-soft: #c4126b;
+  /* Color por defecto: Fuego. Este rojo anaranjado da contraste AA (4.6:1) con texto blanco. */
+  --accent: #d9360f;
+  --accent-ink: #ff8a5c;
+  --accent-soft: #c22f0c;
   --on-accent: #ffffff;
-  --accent-tint: #2a1220;
+  --accent-tint: #2a120b;
   --good: #6fdca0;
   --good-bg: #10201a;
   --warn: #f5c869;
@@ -68,11 +68,11 @@
   --faint: #8a838a;
   --line: #e4dee2;
   --line-strong: #cbc3c8;
-  --accent: #d1166f;
-  --accent-ink: #b3105e;
-  --accent-soft: #b5105f;
+  --accent: #c22c0a;
+  --accent-ink: #a8260a;
+  --accent-soft: #ad2709;
   --on-accent: #ffffff;
-  --accent-tint: #fbe6f0;
+  --accent-tint: #fde8e0;
   --good: #137a47;
   --good-bg: #e3f5eb;
   --warn: #8a5a00;
@@ -83,12 +83,15 @@
 
 /*
  * Skins: otras paletas para el mismo portal. Las elige Mikeall en Panel → Ajustes.
- * <html data-skin="magenta|oro|cobalto|fuego|plata">. Sin atributo = magenta.
+ * <html data-skin="fuego|magenta|oro|cobalto|plata">. Sin atributo = fuego.
  * Solo cambian los tonos de acento; fondo, textos y estados se mantienen.
  */
 :root {
-  --accent-bright: #ff6fb3;
-  --accent-deep: #9e0f57;
+  --accent-bright: #ff8a3d;
+  --accent-deep: #8f1a06;
+}
+:root[data-theme="light"] {
+  --accent-deep: #7a1804;
 }
 :root[data-skin="oro"] {
   --accent: #d4a84f;
@@ -108,14 +111,14 @@
   --accent-bright: #a3b5ff;
   --accent-deep: #1d2c8f;
 }
-:root[data-skin="fuego"] {
-  --accent: #d9360f;
-  --accent-ink: #ff8a5c;
-  --accent-soft: #c22f0c;
+:root[data-skin="magenta"] {
+  --accent: #e0177c;
+  --accent-ink: #ff6fb3;
+  --accent-soft: #c4126b;
   --on-accent: #ffffff;
-  --accent-tint: #2a120b;
-  --accent-bright: #ff8a3d;
-  --accent-deep: #8f1a06;
+  --accent-tint: #2a1220;
+  --accent-bright: #ff6fb3;
+  --accent-deep: #9e0f57;
 }
 :root[data-skin="plata"] {
   --accent: #ece8e4;
@@ -142,13 +145,13 @@
   --accent-tint: #e6ebff;
   --accent-deep: #18267a;
 }
-:root[data-theme="light"][data-skin="fuego"] {
-  --accent: #c22c0a;
-  --accent-ink: #a8260a;
-  --accent-soft: #ad2709;
+:root[data-theme="light"][data-skin="magenta"] {
+  --accent: #d1166f;
+  --accent-ink: #b3105e;
+  --accent-soft: #b5105f;
   --on-accent: #ffffff;
-  --accent-tint: #fde8e0;
-  --accent-deep: #7a1804;
+  --accent-tint: #fbe6f0;
+  --accent-deep: #9e0f57;
 }
 :root[data-theme="light"][data-skin="plata"] {
   --accent: #1b1a1c;
@@ -208,5 +211,93 @@ body {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* Pantalla de carga con el logo (components/splash.tsx). */
+#mg-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--canvas);
+  transition:
+    opacity 0.45s ease,
+    visibility 0.45s ease;
+}
+:root[data-splash="done"] #mg-splash {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.mg-splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  animation: mg-splash-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.mg-splash-bar {
+  position: relative;
+  display: block;
+  width: 9rem;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+.mg-splash-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  transform-origin: left;
+  animation: mg-splash-bar 1.6s ease-in-out infinite;
+}
+@keyframes mg-splash-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mg-splash-bar {
+  0% {
+    transform: scaleX(0);
+  }
+  60% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes mg-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.mg-pulse {
+  animation: mg-pulse 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg-splash-inner,
+  .mg-splash-bar::after,
+  .mg-pulse {
+    animation: none;
   }
 }

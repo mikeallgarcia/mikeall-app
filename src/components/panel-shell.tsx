@@ -79,7 +79,7 @@ export function PanelShell({ newRequests, children }: { newRequests: number; chi
                 className={cx(
                   "flex h-11 items-center gap-3 rounded-xl border px-3 text-[15px] transition",
                   on
-                    ? "border-line bg-linear-to-r from-accent-tint to-transparent text-ink shadow-[inset_3px_0_0_var(--accent)]"
+                    ? "border-line bg-surface-2 text-ink shadow-[inset_3px_0_0_var(--accent)]"
                     : "border-transparent text-soft hover:bg-surface-2",
                 )}
               >
@@ -102,7 +102,7 @@ export function PanelShell({ newRequests, children }: { newRequests: number; chi
     <div className="flex min-h-dvh flex-col lg:flex-row">
       <aside className="sticky top-0 hidden h-dvh w-64 flex-none flex-col gap-7 overflow-y-auto border-r border-line bg-surface px-3 py-6 lg:flex">
         <Link href={href(lang, "/panel")} className="flex items-center gap-3 px-2">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-linear-to-br from-accent to-accent-deep text-on-accent shadow-lg shadow-accent/25">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-on-accent">
             <LogoMark className="h-8" />
           </span>
           <span className="flex flex-col">

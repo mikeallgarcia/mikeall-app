@@ -7,9 +7,15 @@
  */
 export const SKINS = [
   {
+    id: "fuego",
+    label: { es: "Fuego", en: "Fire" },
+    hint: { es: "Rojo y naranja, con la energía de la tarima", en: "Red and orange, with stage energy" },
+    swatch: ["#0b0a0c", "#d9360f", "#ff8a3d"],
+  },
+  {
     id: "magenta",
     label: { es: "Magenta", en: "Magenta" },
-    hint: { es: "El de siempre, sacado de su Instagram", en: "The original, taken from his Instagram" },
+    hint: { es: "La paleta original, sacada de su Instagram", en: "The original palette, taken from his Instagram" },
     swatch: ["#0b0a0c", "#e0177c", "#ff6fb3"],
   },
   {
@@ -25,12 +31,6 @@ export const SKINS = [
     swatch: ["#0b0a0c", "#3b5cf0", "#a3b5ff"],
   },
   {
-    id: "fuego",
-    label: { es: "Fuego", en: "Fire" },
-    hint: { es: "Rojo y naranja, con la energía de la tarima", en: "Red and orange, with stage energy" },
-    swatch: ["#0b0a0c", "#d9360f", "#ff8a3d"],
-  },
-  {
     id: "plata",
     label: { es: "Plata", en: "Silver" },
     hint: { es: "Blanco y negro, sin color", en: "Black and white, no color" },
@@ -39,7 +39,7 @@ export const SKINS = [
 ] as const;
 
 export type Skin = (typeof SKINS)[number]["id"];
-export const DEFAULT_SKIN: Skin = "magenta";
+export const DEFAULT_SKIN: Skin = "fuego";
 export const SKIN_COOKIE = "mg_skin";
 
 export const isSkin = (v: unknown): v is Skin => SKINS.some((s) => s.id === v);
