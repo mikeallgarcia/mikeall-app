@@ -23,7 +23,7 @@ import type {
 export const DEMO_CLIENT_ID = "c1";
 
 export const clients: Client[] = [
-  { id: "c1", name: "Laura Méndez", email: "laura@ejemplo.com", city: "Santo Domingo" },
+  { id: "c1", name: "Enmanuel Méndez", email: "enmanuel@ejemplo.com", city: "Santo Domingo" },
   { id: "c2", name: "Hotel Playa Coral", email: "mercadeo@playacoral.example", city: "Punta Cana" },
   { id: "c3", name: "Andrés Polanco", email: "andres@ejemplo.com", city: "Santiago" },
   { id: "c4", name: "Café Ámbar", email: "hola@cafeambar.example", city: "Bávaro" },
@@ -217,11 +217,11 @@ export const requests: ServiceRequest[] = [
     number: "MG-0146",
     serviceSlug: "cancion-a-la-medida",
     clientId: "c1",
-    name: "Laura Méndez",
-    email: "laura@ejemplo.com",
+    name: "Enmanuel Méndez",
+    email: "enmanuel@ejemplo.com",
     answers: {
       occasion: "aniversario",
-      for_whom: "Mi esposo, Ramón",
+      for_whom: "Mi esposa, Carolina",
       story: "Cumplimos 10 años. Nos conocimos en un concierto en el Malecón.",
       genre: "bachata",
       references: "",
@@ -529,7 +529,7 @@ export const sessions: RecordingSession[] = [
   {
     id: "s3",
     clientId: "c1",
-    clientName: "Laura Méndez",
+    clientName: "Enmanuel Méndez",
     orderId: "o4",
     startsAt: demoDate(2, 15),
     hours: 2,
@@ -559,7 +559,7 @@ export const sessions: RecordingSession[] = [
   {
     id: "s6",
     clientId: "c1",
-    clientName: "Laura Méndez",
+    clientName: "Enmanuel Méndez",
     orderId: null,
     startsAt: demoDate(-8, 14),
     hours: 2,
@@ -572,7 +572,7 @@ export const payments: Payment[] = [
   {
     id: "p1",
     orderId: "o4",
-    clientName: "Laura Méndez",
+    clientName: "Enmanuel Méndez",
     kind: "deposit",
     amount: 4500,
     provider: "mock",
@@ -582,7 +582,7 @@ export const payments: Payment[] = [
   {
     id: "p2",
     orderId: "o2",
-    clientName: "Laura Méndez",
+    clientName: "Enmanuel Méndez",
     kind: "deposit",
     amount: 6000,
     provider: "mock",
@@ -647,13 +647,13 @@ export const threads: Thread[] = [
     orderId: "o2",
     requestId: null,
     subject: "Mezcla y máster · «Vuelve»",
-    clientName: "Laura Méndez",
+    clientName: "Enmanuel Méndez",
     messages: [
       {
         id: "m1",
         threadId: "t1",
         from: "client",
-        author: "Laura Méndez",
+        author: "Enmanuel Méndez",
         body: "¡Hola Mikeall! Ya subí las pistas. La referencia es para el sonido de la voz.",
         createdAt: demoDate(-6, 9, 55),
       },
@@ -662,7 +662,7 @@ export const threads: Thread[] = [
         threadId: "t1",
         from: "team",
         author: "Mikeall García",
-        body: "Recibido, Laura. Te subo la primera vista previa el jueves.",
+        body: "Recibido, Enmanuel. Te subo la primera vista previa el jueves.",
         createdAt: demoDate(-6, 11, 20),
       },
       {
@@ -680,14 +680,14 @@ export const threads: Thread[] = [
     orderId: null,
     requestId: "r3",
     subject: "Canción de aniversario",
-    clientName: "Laura Méndez",
+    clientName: "Enmanuel Méndez",
     messages: [
       {
         id: "m4",
         threadId: "t2",
         from: "team",
         author: "Mikeall García",
-        body: "Te mandé la cotización. Si quieres que la cante tu esposo en vez de yo, lo ajustamos.",
+        body: "Te mandé la cotización. Si quieres que la cante tu esposa en vez de yo, lo ajustamos.",
         createdAt: demoDate(-2, 12, 0),
       },
     ],
