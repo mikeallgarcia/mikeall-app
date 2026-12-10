@@ -83,7 +83,7 @@
 
 /*
  * Skins: otras paletas para el mismo portal. Las elige Mikeall en Panel → Ajustes.
- * <html data-skin="magenta|oro|cobalto|plata">. Sin atributo = magenta.
+ * <html data-skin="magenta|oro|cobalto|fuego|plata">. Sin atributo = magenta.
  * Solo cambian los tonos de acento; fondo, textos y estados se mantienen.
  */
 :root {
@@ -107,6 +107,15 @@
   --accent-tint: #141a33;
   --accent-bright: #a3b5ff;
   --accent-deep: #1d2c8f;
+}
+:root[data-skin="fuego"] {
+  --accent: #d9360f;
+  --accent-ink: #ff8a5c;
+  --accent-soft: #c22f0c;
+  --on-accent: #ffffff;
+  --accent-tint: #2a120b;
+  --accent-bright: #ff8a3d;
+  --accent-deep: #8f1a06;
 }
 :root[data-skin="plata"] {
   --accent: #ece8e4;
@@ -132,6 +141,14 @@
   --on-accent: #ffffff;
   --accent-tint: #e6ebff;
   --accent-deep: #18267a;
+}
+:root[data-theme="light"][data-skin="fuego"] {
+  --accent: #c22c0a;
+  --accent-ink: #a8260a;
+  --accent-soft: #ad2709;
+  --on-accent: #ffffff;
+  --accent-tint: #fde8e0;
+  --accent-deep: #7a1804;
 }
 :root[data-theme="light"][data-skin="plata"] {
   --accent: #1b1a1c;

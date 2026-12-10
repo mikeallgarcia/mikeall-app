@@ -81,7 +81,7 @@ export function SkinPicker() {
         <div
           role="radiogroup"
           aria-label={en ? "Portal skin" : "Skin del portal"}
-          className="relative grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
+          className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
         >
           {SKINS.map((s) => {
             const on = s.id === skin;

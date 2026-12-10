@@ -25,6 +25,12 @@ export const SKINS = [
     swatch: ["#0b0a0c", "#3b5cf0", "#a3b5ff"],
   },
   {
+    id: "fuego",
+    label: { es: "Fuego", en: "Fire" },
+    hint: { es: "Rojo y naranja, con la energía de la tarima", en: "Red and orange, with stage energy" },
+    swatch: ["#0b0a0c", "#d9360f", "#ff8a3d"],
+  },
+  {
     id: "plata",
     label: { es: "Plata", en: "Silver" },
     hint: { es: "Blanco y negro, sin color", en: "Black and white, no color" },
