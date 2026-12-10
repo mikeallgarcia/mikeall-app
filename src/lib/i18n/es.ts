@@ -86,6 +86,7 @@ export const es = {
     tourSite: "El sitio público, como lo ve un cliente que llega desde Instagram.",
     tourClient: "El área del cliente: cotizaciones, pagos, archivos y sesiones.",
     tourPanel: "Tu panel: solicitudes, cotizador, agenda y finanzas.",
+    tourSkins: "Los colores del portal: cámbialos en Panel de Mikeall, Ajustes.",
   },
   access: {
     eyebrow: "Demo privado",

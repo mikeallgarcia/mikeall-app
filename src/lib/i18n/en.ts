@@ -87,6 +87,7 @@ export const en: Dict = {
     tourSite: "The public site, as a client coming from Instagram sees it.",
     tourClient: "The client area: quotes, payments, files and sessions.",
     tourPanel: "Your dashboard: requests, quote builder, schedule and finances.",
+    tourSkins: "Portal colors: change them in Mikeall's dashboard, Settings.",
   },
   access: {
     eyebrow: "Private demo",

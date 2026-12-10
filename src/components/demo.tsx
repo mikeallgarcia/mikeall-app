@@ -184,12 +184,14 @@ function WelcomeModal({
               <div className="flex flex-col gap-2 border-t border-line pt-4">
                 <p className="text-[13px] font-semibold text-soft">{t.welcome.tour}</p>
                 <ol className="flex flex-col gap-2 text-[13px] text-muted">
-                  {[t.welcome.tourSite, t.welcome.tourClient, t.welcome.tourPanel].map((line, i) => (
-                    <li key={i} className="flex gap-3">
-                      <span className="font-display font-extrabold text-accent-ink tabular-nums">0{i + 1}</span>
-                      {line}
-                    </li>
-                  ))}
+                  {[t.welcome.tourSite, t.welcome.tourClient, t.welcome.tourPanel, t.welcome.tourSkins].map(
+                    (line, i) => (
+                      <li key={i} className="flex gap-3">
+                        <span className="font-display font-extrabold text-accent-ink tabular-nums">0{i + 1}</span>
+                        {line}
+                      </li>
+                    ),
+                  )}
                 </ol>
               </div>
             </div>
