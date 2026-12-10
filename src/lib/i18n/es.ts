@@ -3,7 +3,7 @@ export const es = {
   meta: {
     title: "Mikeall García · Música a la medida, en vivo y producción",
     description:
-      "Canciones a la medida, jingles, presentaciones en vivo, mezcla y masterización y sesiones de grabación con Mikeall García. Punta Cana, República Dominicana.",
+      "Canciones a la medida, jingles, presentaciones en vivo, mezcla y masterización y sesiones de grabación con Mikeall García. República Dominicana.",
   },
   common: {
     skip: "Saltar al contenido",
@@ -214,7 +214,7 @@ export const es = {
   },
   about: {
     title: "Sobre Mikeall",
-    lead: "Músico dominicano con base en Punta Cana. Canta, compone, produce y dirige cada sesión.",
+    lead: "Músico dominicano con base en Santo Domingo. Canta, compone, produce y dirige cada sesión.",
     body: [
       "Este texto es de ejemplo: lo cambiamos por la biografía real de Mikeall cuando nos la envíe.",
       "Mikeall García no es solo un artista: es un negocio de música. Escribe canciones a la medida para personas y artistas, hace jingles para marcas, se presenta en vivo en bodas, hoteles y eventos, mezcla y masteriza, y graba sesiones que él mismo dirige.",

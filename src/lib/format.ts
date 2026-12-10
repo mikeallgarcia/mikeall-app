@@ -51,7 +51,7 @@ export function fileSize(bytes: number) {
 
 /**
  * Fechas del demo relativas a hoy, para que la agenda y el panel siempre se vean al día.
- * hour en hora de Punta Cana (UTC-4, sin horario de verano).
+ * hour en hora de República Dominicana (UTC-4, sin horario de verano).
  */
 export function demoDate(daysFromToday: number, hour = 12, minute = 0) {
   const now = new Date();

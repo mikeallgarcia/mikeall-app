@@ -1,6 +1,6 @@
 /**
  * Horario de trabajo de Mikeall para sesiones de grabación (módulo Scheduling).
- * Días: 0 domingo … 6 sábado. Horas en hora local de Punta Cana (UTC-4).
+ * Días: 0 domingo … 6 sábado. Horas en hora local de República Dominicana (UTC-4).
  * Valores de ejemplo: se confirman con el cliente.
  */
 export const schedule = {

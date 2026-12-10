@@ -33,7 +33,7 @@ import { cx } from "./ui";
 export type Delivery = { id: string; number: string; title: string; client: string; dueAt: string };
 export type DayHours = Record<number, { open: number; close: number } | null>;
 
-const TZ_OFFSET_H = 4; // Punta Cana, UTC-4 todo el año
+const TZ_OFFSET_H = 4; // República Dominicana, UTC-4 todo el año
 const FROM = 8;
 const TO = 24;
 const SPAN = TO - FROM;

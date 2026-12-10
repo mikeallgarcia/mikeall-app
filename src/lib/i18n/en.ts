@@ -4,7 +4,7 @@ export const en: Dict = {
   meta: {
     title: "Mikeall García · Custom music, live shows and production",
     description:
-      "Custom songs, jingles, live shows, mixing and mastering and recording sessions with Mikeall García. Punta Cana, Dominican Republic.",
+      "Custom songs, jingles, live shows, mixing and mastering and recording sessions with Mikeall García. Dominican Republic.",
   },
   common: {
     skip: "Skip to content",
@@ -215,7 +215,7 @@ export const en: Dict = {
   },
   about: {
     title: "About Mikeall",
-    lead: "Dominican musician based in Punta Cana. He sings, writes, produces and leads every session.",
+    lead: "Dominican musician based in Santo Domingo. He sings, writes, produces and leads every session.",
     body: [
       "This is placeholder text: we will replace it with Mikeall's real bio once he sends it.",
       "Mikeall García is not just an artist: he runs a music business. He writes custom songs for people and artists, makes jingles for brands, plays live at weddings, hotels and events, mixes and masters, and records sessions he leads himself.",

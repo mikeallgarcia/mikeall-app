@@ -3,7 +3,7 @@ export const site = {
   name: "Mikeall García",
   shortName: "Mikeall",
   domain: "mikeallgarcia.com",
-  city: "Punta Cana, República Dominicana",
+  city: "República Dominicana",
   /** Moneda de cobro: por confirmar con el cliente (define el proveedor de pagos). */
   currency: "USD",
   bookingPhone: "+1 829 843 8734",
