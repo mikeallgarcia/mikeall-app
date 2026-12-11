@@ -31,6 +31,7 @@ import { money, shortDate, time, nowMs } from "@/lib/format";
 import { cx } from "@/components/ui";
 import type { OrderStatus } from "@/lib/types";
 import { TransferReview, type PendingTransfer } from "@/components/transfer-review";
+import { DaySummary } from "@/components/day-summary";
 
 /* ───── Piezas del panel ───── */
 
@@ -261,6 +262,8 @@ export default async function PanelToday({ params }: { params: Promise<{ lang: s
           }).format(new Date(now))}
         </p>
       </div>
+
+      <DaySummary />
 
       <TransferReview items={transfers} />
 

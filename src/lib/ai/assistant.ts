@@ -6,6 +6,7 @@ import { getService } from "@/config/services";
 import type { Locale as Lang } from "@/lib/i18n/config";
 import type { QuoteItem, ServiceRequest } from "@/lib/types";
 import { aiProvider, type AiEngine } from "./provider";
+import type { TodayFacts } from "./today";
 
 /**
  * Asistente del panel (capa del proyecto): borrador de cotización, brief creativo y notas de voz.
@@ -338,4 +339,119 @@ export async function transcribeNote(audio: Blob, lang: Lang, serviceSlug: strin
   }
   const sample = ai.sampleVoice[serviceSlug];
   return { engine: "mock" as const, text: sample ? sample[lang] : "" };
+}
+
+/* ---------------- Respuesta sugerida en mensajes ---------------- */
+
+export type ChatLine = { from: "client" | "team"; body: string };
+export type ReplyContext = { subject: string; clientName: string; facts: Record<string, string> };
+
+const replySchema = z.object({ reply: text(1200).pipe(z.string().min(1)) });
+
+function mockReply(ctx: ReplyContext, lines: ChatLine[], lang: Lang) {
+  const last =
+    [...lines]
+      .reverse()
+      .find((l) => l.from === "client")
+      ?.body.toLowerCase() ?? "";
+  const name = firstName(ctx.clientName);
+  const es = lang === "es";
+  const parts: string[] = [es ? `¡Hola, ${name}! Qué bueno que te gustó.` : `Hi ${name}! Glad you liked it.`];
+  if (has(last, "bajo", "bass", "voz", "vocal", "mezcla", "mix"))
+    parts.push(
+      es
+        ? "Le subo el bajo en el coro y te mando la próxima versión para que la escuches."
+        : "I'll bring the bass up in the chorus and send you the next version to listen to.",
+    );
+  if (has(last, "cuándo", "cuando", "antes", "fecha", "when", "before", "date"))
+    parts.push(
+      es
+        ? "Sobre la fecha, déjame revisar la agenda y hoy mismo te confirmo."
+        : "About the date, let me check my schedule and I'll confirm today.",
+    );
+  if (parts.length === 1)
+    parts.push(es ? "Lo reviso y te respondo hoy mismo." : "Let me look into it and I'll get back to you today.");
+  return parts.join(" ");
+}
+
+export async function suggestReply(ctx: ReplyContext, lines: ChatLine[], lang: Lang) {
+  if (!allow()) throw new RateLimited();
+  const provider = aiProvider();
+  if (provider) {
+    try {
+      const raw = await provider.json(
+        `${ai.prompts.reply}\n\n${ai.prompts.voice[lang]}`,
+        JSON.stringify({
+          asunto: ctx.subject,
+          cliente: ctx.clientName,
+          contexto: ctx.facts,
+          conversacion: lines
+            .slice(-12)
+            .map((l) => ({ de: l.from === "client" ? "cliente" : "Mikeall", texto: l.body })),
+          idioma: lang === "es" ? "español" : "inglés",
+        }),
+      );
+      return { engine: "groq" as AiEngine, reply: replySchema.parse(raw).reply };
+    } catch (error) {
+      console.error("[ai] respuesta sugerida", error instanceof Error ? error.message : error);
+    }
+  }
+  return { engine: "mock" as AiEngine, reply: mockReply(ctx, lines, lang) };
+}
+
+/* ---------------- Resumen de Hoy ---------------- */
+
+export type DaySummary = { engine: AiEngine; summary: string; priorities: string[] };
+
+const todaySchema = z.object({ summary: text(800).pipe(z.string().min(1)), priorities: list(4) });
+
+function mockToday(f: TodayFacts, lang: Lang): Omit<DaySummary, "engine"> {
+  const es = lang === "es";
+  const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+  const bits = [
+    f.schedule.length
+      ? es
+        ? `hoy tienes ${n(f.schedule.length, "cita", "citas")} en agenda`
+        : `you have ${n(f.schedule.length, "booking", "bookings")} today`
+      : es
+        ? "hoy no tienes citas en agenda"
+        : "nothing on your schedule today",
+    es
+      ? `${n(f.newRequests.length, "solicitud nueva", "solicitudes nuevas")} y ${n(f.deliveries.length, "entrega", "entregas")} en curso`
+      : `${n(f.newRequests.length, "new request", "new requests")} and ${n(f.deliveries.length, "delivery", "deliveries")} in progress`,
+  ];
+  const priorities: string[] = [];
+  if (f.transfers.length)
+    priorities.push(
+      es
+        ? `Confirma ${n(f.transfers.length, "transferencia", "transferencias")}: ${f.transfers.join(", ")}.`
+        : `Confirm ${n(f.transfers.length, "transfer", "transfers")}: ${f.transfers.join(", ")}.`,
+    );
+  if (f.newRequests[0])
+    priorities.push(es ? `Cotiza primero a ${f.newRequests[0]}.` : `Quote ${f.newRequests[0]} first.`);
+  if (f.expiringQuotes[0])
+    priorities.push(es ? `Dale seguimiento a ${f.expiringQuotes[0]}.` : `Follow up on ${f.expiringQuotes[0]}.`);
+  if (f.deliveries[0])
+    priorities.push(es ? `Avanza la entrega: ${f.deliveries[0]}.` : `Move forward: ${f.deliveries[0]}.`);
+  const summary = es
+    ? `${f.date.charAt(0).toUpperCase()}${f.date.slice(1)}: ${bits.join(", ")}.`
+    : `${f.date}: ${bits.join(", ")}.`;
+  return { summary, priorities: priorities.slice(0, 4) };
+}
+
+export async function daySummary(facts: TodayFacts, lang: Lang): Promise<DaySummary> {
+  if (!allow()) throw new RateLimited();
+  const provider = aiProvider();
+  if (provider) {
+    try {
+      const raw = await provider.json(
+        `${ai.prompts.today}\n\n${ai.prompts.voice[lang]}`,
+        JSON.stringify({ datos_de_hoy: facts, idioma: lang === "es" ? "español" : "inglés" }),
+      );
+      return { engine: "groq", ...todaySchema.parse(raw) };
+    } catch (error) {
+      console.error("[ai] resumen de hoy", error instanceof Error ? error.message : error);
+    }
+  }
+  return { engine: "mock", ...mockToday(facts, lang) };
 }

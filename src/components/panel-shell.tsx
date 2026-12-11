@@ -10,6 +10,7 @@ import {
   Inbox,
   LayoutDashboard,
   Menu,
+  MessagesSquare,
   Package,
   Settings,
   Tags,
@@ -25,7 +26,15 @@ import { cx } from "./ui";
 import { LogoMark } from "./wordmark";
 
 /** Panel de Mikeall (Project Dashboard). Misma estructura que el panel de dB Studios: barra lateral por áreas y barra inferior en móvil. */
-export function PanelShell({ newRequests, children }: { newRequests: number; children: React.ReactNode }) {
+export function PanelShell({
+  newRequests,
+  unread = 0,
+  children,
+}: {
+  newRequests: number;
+  unread?: number;
+  children: React.ReactNode;
+}) {
   const { lang, t } = useI18n();
   const path = stripLocale(usePathname());
   const [open, setOpen] = useState(false);
@@ -41,6 +50,7 @@ export function PanelShell({ newRequests, children }: { newRequests: number; chi
         { to: "/panel", label: t.panel.nav.today, icon: LayoutDashboard, exact: true },
         { to: "/panel/solicitudes", label: t.panel.nav.requests, icon: Inbox, badge: newRequests },
         { to: "/panel/pedidos", label: t.panel.nav.orders, icon: Package },
+        { to: "/panel/mensajes", label: t.panel.nav.messages, icon: MessagesSquare, badge: unread },
         { to: "/panel/agenda", label: t.panel.nav.agenda, icon: CalendarDays },
       ],
     },
